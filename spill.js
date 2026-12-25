@@ -29,7 +29,7 @@ const RAAD = {
 
 // ---------- LAGRING (bare på denne enheten) ----------
 const NOKKEL = "sjakknotter-v1";
-const tomt = () => ({ lost: {}, tell: {}, ekstra: {}, dager: { sist: "", rad: 0, best: 0, alle: 0 }, tid: {}, bom: [], siste: [], laer: 0, tema: "skift", vanlig: false, anim: true, lyd: true });
+const tomt = () => ({ lost: {}, tell: {}, ekstra: {}, dager: { sist: "", rad: 0, best: 0, alle: 0 }, tid: {}, bom: [], siste: [], laer: 0, tema: "skift", vanlig: false, anim: true, kamp: true, lyd: true });
 let S = tomt();
 try { S = { ...tomt(), ...JSON.parse(localStorage.getItem(NOKKEL) || "{}") }; } catch (e) {}
 const lagre = () => { try { localStorage.setItem(NOKKEL, JSON.stringify(S)); } catch (e) {} };
@@ -61,6 +61,14 @@ function tone(f, start, len, type = "sine", v = .15, til = f) {
 const lyd = {
   flytt: P => P === "R" ? (tone(90, 0, .22, "triangle", .3, 60), tone(70, .16, .15, "triangle", .3, 50)) : P === "N" ? (tone(300, 0, .16, "triangle", .15, 620), tone(180, .3, .09, "triangle", .3, 90)) : tone(210, 0, .09, "triangle", .3, 110),
   slag: () => { tone(160, 0, .16, "square", .1, 50); tone(420, .02, .12, "triangle", .15, 130); },
+  klang: () => { tone(1900, 0, .22, "triangle", .1, 1500); tone(2750, 0, .14, "square", .03, 2400); },
+  dunk: () => tone(130, 0, .16, "triangle", .32, 50),
+  bank: () => tone(240, 0, .06, "triangle", .22, 140),
+  smell: () => { tone(110, 0, .35, "sawtooth", .13, 30); tone(70, 0, .4, "triangle", .3, 28); },
+  svisj: () => tone(500, 0, .18, "sine", .09, 1300),
+  trylle: ild => ild ? (tone(90, 0, .45, "sawtooth", .1, 220), tone(160, .05, .4, "square", .04, 70)) : [880, 1109, 1319, 1760].forEach((f, i) => tone(f, i * .06, .22, "sine", .1)),
+  kvekk: () => { tone(190, .12, .1, "square", .07, 300); tone(170, .28, .15, "square", .07, 330); },
+  sukk: () => tone(420, .05, .5, "sine", .12, 150),
   feil: () => { tone(220, 0, .18, "sawtooth", .06, 160); tone(165, .16, .28, "sawtooth", .06, 110); },
   stjerne: n => { tone(660 + n * 110, 0, .15, "sine", .16); tone(990 + n * 110, .08, .25, "sine", .12); },
   seier: c => { const m = c > 3 ? [392, 523, 659, 784, 659, 784, 1047] : [523, 659, 784, 1047]; m.forEach((f, i) => { tone(f, i * .12, .3, "triangle", .18); tone(f / 2, i * .12, .3, "sine", .1); }); }
@@ -83,7 +91,7 @@ function brukTema(t) {
 const bilde = (p, t = tema) => Brikker.tegn(S.vanlig ? "standard" : t, p, erJul);
 
 // ---------- FORSIDEN ----------
-function rydd() { Fest.tom(); document.querySelectorAll(".ros,.tur").forEach(e => e.remove()); }
+function rydd() { Fest.tom(); Kamp.rydd(); document.querySelectorAll(".ros,.tur").forEach(e => e.remove()); }
 function visHjem() {
   kjoring++; rydd(); $("topp").classList.remove("i"); $("spill").hidden = true; $("hjem").hidden = false; $("tilbake").hidden = true; $("tittel").textContent = "Sjakknøtter";
   $("kat").innerHTML = KAT.map((k, c) => {
@@ -101,7 +109,8 @@ let stjerner = new Set(), stjEl = {}, helt = -1, antTrekk = 0;
 const vent = ms => new Promise(r => setTimeout(r, ro() ? Math.min(ms, 250) : ms));
 
 const plass = i => { const x = i % 8, y = i >> 3; return snudd ? [7 - x, 7 - y] : [x, y]; };
-const css = i => { const [x, y] = plass(i); return `translate(${x * 100}%,${y * 100}%)`; };
+const pos = q => Array.isArray(q) ? q : plass(q);   // rutenummer, eller en plass midt mellom ruter
+const css = i => { const [x, y] = pos(i); return `translate(${x * 100}%,${y * 100}%)`; };
 function lagRuter() {
   $("ruter").innerHTML = Array.from({ length: 64 }, (_, v) => {
     const i = snudd ? 63 - v : v, m = ((i % 8) + (i >> 3)) % 2, r = Sjakk.rute(i);
@@ -135,7 +144,7 @@ const midt = i => { const r = ruteEl(i).getBoundingClientRect(); return [r.left 
 async function animer(e, fra, til, P) {
   e.style.transform = css(til);
   if (ro()) return;
-  const [ax, ay] = plass(fra), [bx, by] = plass(til), lengde = Math.max(Math.abs(bx - ax), Math.abs(by - ay)), k = [], n = 24;
+  const [ax, ay] = pos(fra), [bx, by] = pos(til), lengde = Math.max(Math.abs(bx - ax), Math.abs(by - ay)), k = [], n = 24;
   const tid = { N: 560, R: 300 + lengde * 75, B: 280 + lengde * 60, Q: 330 + lengde * 45, K: 620, P: 260 + lengde * 170 }[P];
   for (let i = 0; i <= n; i++) {
     const u = i / n, f = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2, s = Math.sin(Math.PI * u);
@@ -158,19 +167,38 @@ async function animer(e, fra, til, P) {
 async function utfor(t, dratt = false) {
   const kj = kjoring, p = st.b[t.fra], P = p.toUpperCase(), e = brikkeEl[t.fra], passant = P === "P" && t.til === st.ep;
   const tatt = passant ? t.til + (Sjakk.erHvit(p) ? 8 : -8) : t.til, off = tatt !== t.fra ? brikkeEl[tatt] : null;
-  const ny = Sjakk.flytt(st, t);
+  const ny = Sjakk.flytt(st, t), p0 = st.b[tatt];
   rens("sist", "valgt", "kan", "tar", "hint"); ruteEl(t.fra).classList.add("sist"); ruteEl(t.til).classList.add("sist");
   delete brikkeEl[t.fra]; if (off) delete brikkeEl[tatt]; brikkeEl[t.til] = e;
   const rokade = P === "K" && Math.abs(t.til - t.fra) === 2;
   if (rokade) { const h = t.til > t.fra, f = h ? t.til + 1 : t.til - 2, m = h ? t.til - 1 : t.til + 1, r = brikkeEl[f]; delete brikkeEl[f]; brikkeEl[m] = r; setTimeout(() => animer(r, f, m, "R"), 200); }
   st = ny; lyd.flytt(P);
-  if (dratt) e.style.transform = css(t.til); else await animer(e, t.fra, t.til, P);
+  Kamp.rydd();
+  const kamp = off && S.kamp && !ro();
+  if (kamp) {
+    // Gå nesten fram, spill kampscenen, og gå så inn på ruten
+    const a = plass(t.fra), b = plass(tatt), l = Math.hypot(b[0] - a[0], b[1] - a[1]), g = Math.min(l, Kamp.rygge(tema, P)) / l;
+    const nar = passant ? plass(t.til) : [b[0] + (a[0] - b[0]) * g, b[1] + (a[1] - b[1]) * g], V = p0.toUpperCase();
+    if (dratt) e.style.transform = css(nar); else if (g < .99) await animer(e, t.fra, nar, P);
+    if (kj !== kjoring) return false;
+    await Kamp.angrip(e, off, nar, b, P, V, tema);
+    if (kj !== kjoring) return false;
+    const til = css(t.til), na0 = css(nar); e.style.transform = til;
+    await e.animate([{ transform: na0 }, { transform: til }], { duration: 190, easing: "ease-out" }).finished.catch(() => {});
+  } else if (dratt) e.style.transform = css(t.til); else await animer(e, t.fra, t.til, P);
   if (kj !== kjoring) return false;
-  if (off) {
+  if (off && !kamp) {
     off.remove(); lyd.slag(); if (!ro()) { Fest.puff(...midt(tatt), tema, 18); }
   }
   if (t.blir) { e.innerHTML = bilde(st.b[t.til]); if (!ro()) Fest.puff(...midt(t.til), tema, 26); }
-  merk(); return true;
+  merk(); if (na.c) visTrussel(t.til); return true;
+}
+// Brikken som nettopp flyttet, gjør en gest mot dem den nå kan ta
+function visTrussel(i) {
+  if (!S.kamp || ro() || Sjakk.matt(st)) return;
+  const verdi = p => "PNBRQK".indexOf(p.toUpperCase()), p = st.b[i];
+  const ofre = [...new Set(Sjakk.trekk({ ...st, hvit: Sjakk.erHvit(p), ep: -1 }, i).map(t => t.til))].filter(q => st.b[q]).sort((a, b) => verdi(st.b[b]) - verdi(st.b[a]));
+  if (ofre.length) Kamp.tru(brikkeEl[i], plass(i), ofre.map(q => ({ plass: plass(q), el: brikkeEl[q] })), p.toUpperCase(), tema);
 }
 
 // ---------- VANLIGE NØTTER ----------
@@ -217,7 +245,7 @@ async function provTrekk(t, dratt) {
   steg++; hintTrinn = 0;
   if (matt || steg >= na.trekk.length) return seier();
   meld("Riktig! Fortsett …", "bra");
-  await vent(420); if (kj !== kjoring) return;
+  await vent(S.kamp ? 850 : 420); if (kj !== kjoring) return;
   if (!await utfor(Sjakk.lesTrekk(na.trekk[steg]))) return;
   steg++; laast = false; meld("Din tur igjen!");
 }
@@ -288,7 +316,7 @@ $("hint").onclick = () => {
 $("los").onclick = async () => {
   if (laast) return; vist = true; laast = true; const kj = kjoring; if (na.c) leggBom(); meld("Følg med …");
   if (!na.c) { for (const t of besteVei() || []) { if (kj !== kjoring) return; if (!await leksjonFlytt(t)) return; await vent(250); } if (kj === kjoring) { if (stjerner.size) { meld("Trykk «Start på nytt» først.", "feil"); laast = false; vist = false; } else { ferdig = true; $("neste").hidden = false; $("hint").hidden = $("los").hidden = true; meld("Slik kan det gjøres."); } } return; }
-  while (steg < na.trekk.length) { if (!await utfor(Sjakk.lesTrekk(na.trekk[steg++]))) return; await vent(600); if (kj !== kjoring) return; }
+  while (steg < na.trekk.length) { if (!await utfor(Sjakk.lesTrekk(na.trekk[steg++]))) return; await vent(S.kamp ? 900 : 600); if (kj !== kjoring) return; }
   seier();
 };
 $("om").onclick = () => { hintTrinn = 0; const e = na.ekstern; start(na.c, na.g, true); if (na) na.ekstern = e; if (e) $("hvor").textContent = "Fra listen"; };
@@ -413,7 +441,7 @@ function visTema() {
   $("temaI").innerHTML = `<p>${S.tema === "skift" ? "Temaet skifter for hver nøtt." : "Temaet er låst."} Trykk for å velge.</p><div class="temaer">` +
     kn("skift", "Skift hver gang", "", `<span class="to mix" style="aspect-ratio:2"><svg viewBox="0 0 24 24" style="width:44px;height:44px" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/></svg></span>`, "#3a3550") +
     Object.entries(Tema).map(([id, T]) => kn(id, T.navn, T.ty, `<span class="to"><span style="background:${T.lys}">${Brikker.tegn(id, "K", erJul)}</span><span style="background:${T.mork}">${Brikker.tegn(id, "n", erJul)}</span></span>`, T.ramme)).join("") + `</div>` +
-    [["vanlig", "Vanlige brikker i alle temaer"], ["anim", "Animasjon og feiring"], ["lyd", "Lyd"]].map(([k, t]) => `<label class="valg">${t}<input type="checkbox" data-k="${k}" ${S[k] ? "checked" : ""}></label>`).join("") +
+    [["vanlig", "Vanlige brikker i alle temaer"], ["anim", "Animasjon og feiring"], ["kamp", "Brikkene truer og angriper"], ["lyd", "Lyd"]].map(([k, t]) => `<label class="valg">${t}<input type="checkbox" data-k="${k}" ${S[k] ? "checked" : ""}></label>`).join("") +
     (erVinter ? "" : "<p>Vintertemaet er bare med i skiftet fra november til februar, men du kan låse det når som helst.</p>");
 }
 function friskOpp() { if ($("spill").hidden) visHjem(); else for (const [i, e] of Object.entries(brikkeEl)) e.innerHTML = bilde(st.b[i]); }

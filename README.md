@@ -9,6 +9,7 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 - **12 000 nøtter:** 1000 nye kommer fram hver måned, 200 i hver kategori fra Nybegynner og oppover. Løser du alle, kan du hente neste bunke med en gang.
 - **6 temaer:** standard, gammelt trebrett, vikingtid, riddertid, eventyrriket og vinter/jul. Temaet skifter fra nøtt til nøtt, eller kan låses. «Vanlige brikker» gir standardbrikker i alle temaer.
 - **Liv på brettet:** springeren hopper, tårnet ruller, løperen glir, dronningen feier og bonden tripper. Fire slags feiringer.
+- **Brikker som truer og angriper:** korte, komiske scener etter brikketype og tema, uten vold. Kan slås av. Inspirert av sjakkspill fra slutten av 1980-tallet.
 - **Hint og løsning:** hintet gir først et råd, så selve ruten.
 - **Logger, bare på enheten:** løste nøtter, dager på rad, beste tider, nøtter å prøve igjen og siste nøtter. Hver logg kan nullstilles for seg, eller alle samtidig.
 
@@ -20,6 +21,7 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 | `sjakk.js` | Sjakkreglene |
 | `brikker.js` | Tegningene av brikkene i alle temaer |
 | `scener.js` | Farger, bakgrunner og feiringer |
+| `kamp.js` | Scenene når en brikke truer eller tar en annen |
 | `notter.js` | De 12 000 nøttene |
 | `velg_notter.py` | Hjelpeprogrammet som valgte ut nøttene (trengs ikke for å spille) |
 | `manifest.json`, `sw.js`, `icon-*.png` | Gjør at spillet kan installeres som app og spilles uten internett |
