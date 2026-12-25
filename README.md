@@ -24,6 +24,7 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 | `scener.js` | Farger, bakgrunner og feiringer |
 | `kamp.js` | Scenene når en brikke truer eller tar en annen |
 | `notter.js` | De 12 000 nøttene |
+| `.github/workflows/del-cloudflare.yml` | Lager delekopien og laster den opp til Cloudflare ved hver fletting |
 | `velg_notter.py` | Hjelpeprogrammet som valgte ut nøttene (trengs ikke for å spille) |
 | `manifest.json`, `sw.js`, `icon-*.png` | Gjør at spillet kan installeres som app og spilles uten internett |
 
@@ -31,7 +32,9 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
-**Versjon 1.0** – laget 25.12.2026.
+**Versjon 1.1** – 25.12.2026: delekopien oppdateres av seg selv, og hjelpen dekker flere knapper og vanlige feil.
+
+Versjon 1.0 – laget 25.12.2026.
 
 Nummeret står nederst i «?»-vinduet og økes ved hver endring.
 
