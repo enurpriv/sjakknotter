@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sjakknøtter</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#173358">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--lys:#ecdcbc;--mork:#a9764c;--ramme:#4a2e1d;--bak:#23443b;--kort:#fffaf0;--blekk:#2a2118;--pynt:#e9b53c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bak);color:var(--blekk);font:16px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+#bak,#fest{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bak{z-index:-1}#fest{z-index:60}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button{font:700 16px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pynt);outline-offset:2px}
+.topp{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px 8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:150px;background:linear-gradient(#0009,#0000);z-index:-1;pointer-events:none}
+.topp h1{flex:1;font-size:clamp(24px,7vw,38px);color:#fff;text-shadow:0 2px 6px #000a}
+.rund{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--kort);display:grid;place-items:center;box-shadow:0 3px 8px #0005;padding:0}
+.rund svg{width:24px;height:24px}
+.rund.hj{background:#f2b632;color:#2a2118;font:600 26px Fredoka,sans-serif}
+.topp.i h1{font-size:clamp(18px,5.4vw,34px)}
+/* Forsiden */
+#hjem{max-width:880px;margin:0 auto;padding:4px 12px 40px}
+.inn{color:#fff;font-size:17px;margin:0 0 14px;text-shadow:0 1px 4px #000c}
+.kat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.kat button{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;text-align:left;background:var(--kort);border:0;border-radius:18px;padding:10px 14px 12px 10px;box-shadow:0 5px 14px #0005;transition:transform .15s}
+.kat button:active{transform:scale(.98)}
+.kat .b{width:72px;height:72px;border-radius:14px;background:var(--mork);padding:4px}
+.kat .b svg{width:100%;height:100%;overflow:visible}
+.kat strong{display:block;font:600 21px/1.15 Fredoka,sans-serif}
+.kat small{display:block;font-weight:400;font-size:15px;line-height:1.35;margin:2px 0 7px}
+.maal{height:8px;border-radius:8px;background:color-mix(in srgb,var(--blekk) 16%,transparent);overflow:hidden}
+.maal i{display:block;height:100%;background:var(--pynt);border-radius:8px}
+.kat em{font-style:normal;font-size:14px}
+/* Spillet */
+#spill{--b:max(270px,min(100vw - 20px,100dvh - 318px,680px));width:var(--b);margin:0 auto;padding-bottom:16px}
+.opp{background:var(--kort);border-radius:16px;padding:9px 14px 10px;box-shadow:0 4px 12px #0004;margin-bottom:10px;min-height:78px}
+.opp h2{font-size:clamp(18px,5.2vw,23px);display:flex;align-items:center;gap:8px}
+.opp h2 i{flex:none;width:17px;height:17px;border-radius:50%;border:2px solid var(--blekk);background:#fff}
+.opp h2 i.s{background:#222}
+.opp p{margin:3px 0 0;font-size:15px;line-height:1.35}
+.brett{position:relative;width:var(--b);height:var(--b);border:clamp(6px,1.8vw,12px) solid var(--ramme);border-radius:14px;box-shadow:0 12px 30px #0007,inset 0 0 0 2px #0005;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--ramme)}
+.ruter{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+.ruter button{border:0;padding:0;border-radius:0;background:var(--lys);position:relative;color:var(--mork)}
+.ruter button.m{background:var(--mork);color:var(--lys)}
+.ruter button:focus-visible{outline-offset:-4px;z-index:1}
+.ruter .sist{box-shadow:inset 0 0 0 99px color-mix(in srgb,var(--pynt) 45%,transparent)}
+.ruter .valgt{box-shadow:inset 0 0 0 99px color-mix(in srgb,var(--pynt) 80%,transparent)}
+.ruter .hint{animation:hint 1s infinite alternate}
+@keyframes hint{from{box-shadow:inset 0 0 0 3px #2fbf71}to{box-shadow:inset 0 0 0 9px #2fbf71}}
+.ruter .kan::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#1a8f55cc;box-shadow:0 0 0 2px #fff9}
+.ruter .kan.tar::after{inset:5%;background:none;border:4px solid #d9363ecc;box-shadow:none}
+.ruter span{position:absolute;font:700 clamp(9px,2.3vw,12px)/1 Nunito;pointer-events:none}
+.ruter .t{left:2px;top:2px}.ruter .bo{right:2px;bottom:2px}
+.br{position:absolute;left:0;top:0;width:12.5%;height:12.5%;pointer-events:none;will-change:transform;z-index:2}
+.br svg{width:112%;height:112%;margin:-8% 0 0 -6%;overflow:visible;display:block;filter:drop-shadow(0 2px 2px #0006)}
+.br.over{z-index:5}.br.dra{z-index:8}.br.dra svg{transform:scale(1.35) translateY(-12%)}
+.br .oye{transform-box:fill-box;transform-origin:center;animation:blunk 5s infinite;animation-delay:var(--v)}
+@keyframes blunk{0%,96%,100%{transform:none}98%{transform:scaleY(.1)}}
+.br.sj svg{animation:skjelv .16s infinite alternate}
+@keyframes skjelv{from{transform:translateX(-2%) rotate(-2deg)}to{transform:translateX(2%) rotate(2deg)}}
+.stj{position:absolute;left:0;top:0;width:12.5%;height:12.5%;display:grid;place-items:center;pointer-events:none;z-index:1}
+.stj svg{width:66%;animation:snu 1.4s infinite alternate ease-in-out}
+@keyframes snu{from{transform:rotate(-12deg) scale(.92)}to{transform:rotate(12deg) scale(1.08)}}
+.ro #bak{}.ro .oye,.ro .stj svg,.ro .br.sj svg,.ro .ruter .hint{animation:none}.ro .ruter .hint{box-shadow:inset 0 0 0 7px #2fbf71}
+.meld{background:var(--kort);border-radius:14px;margin:10px 0;padding:8px 14px;min-height:42px;font:600 17px/1.35 Fredoka,sans-serif;text-align:center;box-shadow:0 3px 8px #0003}
+.meld.bra{background:#1f8a55;color:#fff}.meld.feil{background:#a8313a;color:#fff}
+.knapper{display:flex;gap:8px}
+.knapper button,.kn{flex:1;min-height:48px;border-radius:14px;border:0;background:var(--kort);box-shadow:0 3px 8px #0004;padding:0 8px}
+.knapper .go,.kn.go{background:#f2b632;color:#2a2118}
+.bla{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-top:8px;text-shadow:0 1px 4px #000c;font-size:15px}
+#hvor{background:#0006;border-radius:10px;padding:4px 10px}
+.bla button{background:#0006;color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 12px}
+.br.tatt{z-index:4}
+.prop{position:absolute;left:0;top:0;width:12.5%;height:12.5%;pointer-events:none;z-index:7}
+.prop svg{width:100%;height:100%;overflow:visible;display:block}
+.prop i{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(14px,4vw,28px)/1 Fredoka,sans-serif}
+.prop u{position:absolute;inset:18%;border-radius:50%;background:#e8ebee;box-shadow:inset -4px -5px 0 #c4cbd2}
+.boble{z-index:9}.boble b{position:absolute;left:55%;bottom:10%;white-space:nowrap;background:#fff;color:#1c1a22;border:2px solid #1c1a22;border-radius:12px 12px 12px 2px;padding:3px 9px;font:600 clamp(13px,3.6vw,18px)/1.2 Fredoka,sans-serif}
+.boble.v b{left:auto;right:55%;border-radius:12px 12px 2px 12px}.boble.n b{bottom:-20%}
+.velg{position:absolute;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;gap:4px;z-index:20;border-radius:6px}
+.velg button{width:21%;aspect-ratio:1;border-radius:14px;border:0;background:var(--lys);padding:4px}.velg svg{width:100%;height:100%;overflow:visible}
+.tur{position:fixed;left:0;bottom:12vh;width:min(38vw,190px);z-index:55;pointer-events:none}
+.tur svg{width:100%;overflow:visible;filter:drop-shadow(0 6px 8px #0007)}
+.ros{position:fixed;left:50%;top:38%;z-index:58;pointer-events:none;width:max-content;max-width:92vw;transform:translate(-50%,-50%);text-align:center;font:600 clamp(30px,9vw,58px)/1.05 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:9px var(--ramme);paint-order:stroke fill;filter:drop-shadow(0 6px 10px #0008)}
+@media(min-width:900px) and (orientation:landscape){#spill{--b:max(270px,min(100dvh - 90px,58vw,760px));width:auto;max-width:calc(var(--b) + 340px);display:grid;grid-template-columns:var(--b) 320px;gap:0 20px;grid-template-rows:auto auto auto auto 1fr;align-items:start}.brett{grid-column:1;grid-row:1/6}.opp,.meld,.knapper,.bla{grid-column:2}}
+/* Vinduer */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(95vw,580px);width:100%;max-height:92dvh;background:var(--kort);color:var(--blekk);box-shadow:0 20px 60px #0009}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0a0f1899}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
+.dh h2{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--blekk);background:none;font:600 20px Fredoka;flex:none}
+.faner{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+.faner button{min-height:40px;padding:0 13px;border-radius:20px;border:2px solid var(--blekk);background:none;font-size:15px}
+.faner button[aria-selected=true]{background:var(--blekk);color:var(--kort)}
+.inh{padding:4px 16px 18px;overflow-y:auto;flex:1}
+.inh h3{font-size:19px;margin:16px 0 4px}.inh p{margin:0 0 8px}.inh ul{margin:0 0 8px;padding-left:20px}.inh li{margin-bottom:6px}
+.sig{margin:0;padding:10px 16px 14px;border-top:1px solid color-mix(in srgb,var(--blekk) 25%,transparent);text-align:right;font:600 15px Fredoka}
+.temaer{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}
+.temaer button{border:3px solid transparent;border-radius:16px;padding:8px;color:#fff;text-align:center;font:600 16px/1.2 Fredoka}
+.temaer button[aria-pressed=true]{border-color:#f2b632;box-shadow:0 0 0 2px var(--blekk)}
+.temaer .to{display:flex;justify-content:center;border-radius:10px;overflow:hidden;margin-bottom:6px}.temaer .to span{width:50%;aspect-ratio:1;padding:4px}.temaer svg{width:100%;height:100%;overflow:visible}
+.temaer .mix{background:linear-gradient(135deg,#c23b2e,#8a6fbe,#2d5f95);display:grid;place-items:center}
+.valg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid color-mix(in srgb,var(--blekk) 18%,transparent)}
+.valg input{width:26px;height:26px;accent-color:#1f8a55;flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--blekk) 18%,transparent)}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:bottom}
+.tall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tall div{background:color-mix(in srgb,var(--pynt) 28%,transparent);border-radius:14px;padding:10px 12px}.tall b{display:block;font:600 30px/1.1 Fredoka}
+.null{min-height:42px;border-radius:12px;border:2px solid #a8313a;color:#a8313a;background:none;padding:0 14px;margin:10px 0 4px}
+.null.sik{background:#a8313a;color:#fff}
+.rad{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:46px;border:0;border-bottom:1px solid color-mix(in srgb,var(--blekk) 18%,transparent);background:none;text-align:left;padding:4px;font-size:15px}
+.rad span:last-child{font-weight:400}
+.gang{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin:8px 0}.gang svg{width:52px;height:52px;overflow:visible}
+</style>
+</head>
+<body>
+<canvas id="bak" aria-hidden="true"></canvas>
+<header class="topp" id="topp">
+<button class="rund" id="tilbake" aria-label="Til forsiden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h1 id="tittel">Sjakknøtter</h1>
+<button class="rund" id="loggK" aria-label="Logg"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1"/><rect x="9.75" y="4" width="4.5" height="17" rx="1"/><rect x="16.5" y="8" width="4.5" height="13" rx="1"/></svg></button>
+<button class="rund" id="temaK" aria-label="Tema og innstillinger"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 0 19c2 0 2.2-1.5 1.4-2.6-1-1.4 0-3 1.7-3H18c2 0 3.5-1.5 3.5-4C21.5 6.5 17.2 2.5 12 2.5z" fill="currentColor"/><circle cx="7" cy="12" r="1.7" fill="#ff7b7b"/><circle cx="10" cy="7.3" r="1.7" fill="#ffd75e"/><circle cx="15.3" cy="7.6" r="1.7" fill="#7fe0a0"/></svg></button>
+<button class="rund hj" id="hjelpK" aria-label="Hjelp og informasjon">?</button>
+</header>
+
+<main id="hjem">
+<p class="inn">Finn det beste trekket. Velg hvor vanskelig det skal være.</p>
+<div class="kat" id="kat"></div>
+</main>
+
+<main id="spill" hidden>
+<div class="opp"><h2><i id="side"></i><span id="maal"></span></h2><p id="under"></p></div>
+<div class="brett" id="brett"><div class="ruter" id="ruter"></div></div>
+<div class="meld" id="meld" aria-live="polite"></div>
+<div class="knapper"><button id="hint">Hint</button><button id="los">Vis løsning</button><button id="om">Start på nytt</button><button id="neste" class="go">Neste nøtt</button></div>
+<div class="bla"><button id="forr" aria-label="Forrige nøtt">‹ Forrige</button><span id="hvor"></span><button id="fram" aria-label="Hopp til neste nøtt">Hopp over ›</button></div>
+</main>
+
+<canvas id="fest" aria-hidden="true"></canvas>
+
+<dialog id="temaD" aria-labelledby="temaT"><div class="dh"><h2 id="temaT">Tema og innstillinger</h2><button class="x" aria-label="Lukk">✕</button></div><div class="inh" id="temaI"></div></dialog>
+<dialog id="loggD" aria-labelledby="loggT"><div class="dh"><h2 id="loggT">Loggen din</h2><button class="x" aria-label="Lukk">✕</button></div>
+<div class="faner" role="tablist"><button role="tab" data-l="lost">Løste nøtter</button><button role="tab" data-l="dager">Dager på rad</button><button role="tab" data-l="tid">Beste tider</button><button role="tab" data-l="bom">Prøv igjen</button><button role="tab" data-l="siste">Siste nøtter</button></div><div class="inh" id="loggI"></div></dialog>
+
+<dialog id="hjelpD" aria-labelledby="hjelpT"><div class="dh"><h2 id="hjelpT">Om Sjakknøtter</h2><button class="x" aria-label="Lukk">✕</button></div>
+<div class="faner" role="tablist"><button role="tab" data-h="spill">Slik spiller du</button><button role="tab" data-h="brikker">Brikkene</button><button role="tab" data-h="ord">Sjakkord</button><button role="tab" data-h="tips">Tips</button><button role="tab" data-h="om">Om nøttene</button></div>
+<div class="inh">
+<div data-p="spill">
+<h3>Kom i gang</h3><p>Velg en kategori på forsiden. Har du aldri spilt sjakk, starter du med «Første gang». Der lærer du én brikke om gangen ved å samle stjerner.</p>
+<h3>Løs en nøtt</h3><p>Motstanderen gjør først et trekk. Så er det din tur. Øverst står det hva du skal klare, og hvilken farge du har. Dine brikker står alltid nederst.</p>
+<ul><li>Trykk på en brikke og så på ruten den skal til, eller dra den dit.</li><li>Grønne prikker viser hvor brikken kan gå. Rød ring betyr at den kan ta en brikke.</li><li>Er trekket riktig, svarer motstanderen, og du fortsetter til nøtta er løst.</li><li>Er trekket feil, går brikken tilbake, og du kan prøve igjen så mange ganger du vil.</li></ul>
+<h3>Knappene</h3><ul><li><b>Hint:</b> Første trykk gir et råd og viser hvilken brikke du skal flytte. Andre trykk viser hvor den skal.</li><li><b>Vis løsning:</b> Maskinen spiller resten av løsningen for deg.</li><li><b>Start på nytt:</b> Setter opp samme nøtt igjen.</li><li><b>Neste nøtt:</b> Går til neste nøtt du ikke har løst.</li></ul>
+<h3>Temaer</h3><p>Trykk på malerpaletten øverst. Temaet skifter fra nøtt til nøtt, eller du kan låse et du liker. Er figurene vanskelige å kjenne igjen, slår du på «Vanlige brikker». Lyd og animasjon kan slås av samme sted.</p>
+<h3>Brikker som truer og angriper</h3><p>Kan en brikke ta noen etter et trekk, gjør den en liten gest mot dem, og de skjelver. Når en brikke blir tatt, spilles en kort og snill scene som passer temaet: noen synker sammen, noen lusker ut av brettet, og i Eventyrriket blir de til frosker. Vil du tenke i ro, slår du av «Brikkene truer og angriper» under malerpaletten.</p><h3>Loggen</h3><p>Trykk på søylene øverst. Der ser du løste nøtter, dager på rad, beste tider og nøtter du bommet på. Alt lagres bare på denne enheten. Hver logg kan nullstilles for seg, eller alle på én gang.</p>
+</div>
+<div data-p="brikker"><p>Slik går brikkene. Alle kan ta en motstander ved å flytte til ruten der den står.</p><div id="gang"></div><h3>Spesielle trekk</h3><p><b>Forvandling:</b> En bonde som når siste rad, blir til dronning, tårn, løper eller springer.</p><p><b>Rokade:</b> Kongen går to ruter mot et tårn, og tårnet hopper over. Det går bare hvis ingen av dem har flyttet, det er tomt mellom dem, og kongen verken står i sjakk eller går over en truet rute.</p><p><b>En passant:</b> Går en bonde to ruter fram og havner rett ved siden av din bonde, kan du ta den i neste trekk som om den bare gikk én rute.</p></div>
+<div data-p="ord"><p><b>Sjakk:</b> Kongen er truet og må reddes med en gang.</p><p><b>Sjakkmatt:</b> Kongen er truet og kan ikke reddes. Da er partiet vunnet.</p><p><b>Patt:</b> Den som skal flytte, har ingen lovlige trekk, men står ikke i sjakk. Da er det uavgjort.</p><p><b>Matt i 2 trekk:</b> Du gjør et trekk, motstanderen svarer, og så setter du matt.</p><p><b>Gaffel:</b> Én brikke truer to på én gang.</p><p><b>Binding:</b> En brikke kan ikke flytte uten at noe viktigere bak den blir truet.</p><p><b>Spidd:</b> Den viktigste brikken står foran, må flytte seg, og du tar den bak.</p><p><b>Avtrekk:</b> Du flytter en brikke og åpner linjen for en annen som truer.</p><p><b>Offer:</b> Du gir bort en brikke for å få noe bedre igjen.</p><h3>Hva er brikkene verdt?</h3><p>Bonde 1, springer 3, løper 3, tårn 5 og dronning 9. Kongen kan ikke byttes mot noe.</p></div>
+<div data-p="tips"><ul><li><b>Se etter sjakker først.</b> Etterpå ser du etter slag, og så etter trusler. De fleste nøtter løses slik.</li><li><b>Hva gjorde motstanderen nettopp?</b> Det siste trekket er markert, og det er ofte der feilen ligger.</li><li><b>Hvor kan kongen gå?</b> Finn rutene den har igjen, og steng dem.</li><li><b>Se etter brikker uten vakt.</b> De kan ofte tas, eller trues sammen med noe annet.</li><li><b>Ikke vær redd for å ofre.</b> Å gi bort dronningen kan være helt riktig hvis det blir matt.</li><li><b>Regn med det beste svaret.</b> Trekket må virke også når motstanderen forsvarer seg godt.</li><li><b>Ta deg god tid.</b> Det vises ingen klokke. Tiden står bare i loggen.</li></ul></div>
+<div data-p="om"><h3>Hvor kommer nøttene fra?</h3><p>De fem vanskeligste kategoriene er hentet fra den åpne nøttesamlingen til den gratis sjakksiden Lichess (database.lichess.org). Nøttene er funnet i virkelige partier og er gitt fri til alle. Oppgavene i «Første gang» lager spillet selv.</p><h3>Nye nøtter hver måned</h3><p>Det ligger 12 000 nøtter i spillet. Hver måned kommer det fram 1000 nye, 200 i hver kategori. Løser du alle før måneden er over, kan du hente neste bunke med en gang. Spillet virker også uten nett.</p><h3>Hva betyr vanskegraden?</h3><p>Tallet kommer fra Lichess og regnes ut av hvor mange som klarer nøtta. Under 1000 er lett, rundt 1500 er middels, og over 2000 er vanskelig.</p><h3>Hvor gammelt er sjakk?</h3><p>Spillet stammer fra India for rundt 1500 år siden og kom til Norden i middelalderen. De berømte Lewis-brikkene av hvalrosstann, som ble funnet i Skottland, er fra 1100-tallet og kan være laget i Trondheim.</p></div>
+</div><p class="sig">Et Enur-spill · versjon 1.0</p></dialog>
+
+<script src="sjakk.js"></script><script src="brikker.js"></script><script src="scener.js"></script><script src="kamp.js"></script><script src="notter.js"></script><script src="spill.js"></script>
+</body>
+</html>

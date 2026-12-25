@@ -1,3 +1,39 @@
-# Sjakknøtter
+# Sjakknøtter ♞
 
-Sjakkoppgaver for alle. Under arbeid.
+**Adresse:** https://enurpriv.github.io/sjakknotter/
+
+## Hva programmet gjør
+Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn som aldri har spilt og for gode amatører.
+
+- **Seks kategorier:** Første gang (lær brikkene ved å samle stjerner), Nybegynner, Lett øvet, Øvet, God amatør og Veldig god amatør.
+- **12 000 nøtter:** 1000 nye kommer fram hver måned, 200 i hver kategori fra Nybegynner og oppover. Løser du alle, kan du hente neste bunke med en gang.
+- **6 temaer:** standard, gammelt trebrett, vikingtid, riddertid, eventyrriket og vinter/jul. Temaet skifter fra nøtt til nøtt, eller kan låses. «Vanlige brikker» gir standardbrikker i alle temaer.
+- **Liv på brettet:** springeren hopper, tårnet ruller, løperen glir, dronningen feier og bonden tripper. Fire slags feiringer.
+- **Brikker som truer og angriper:** korte, komiske scener etter brikketype og tema, uten vold. Kan slås av. Inspirert av sjakkspill fra slutten av 1980-tallet.
+- **Hint og løsning:** hintet gir først et råd, så selve ruten.
+- **Logger, bare på enheten:** løste nøtter, dager på rad, beste tider, nøtter å prøve igjen og siste nøtter. Hver logg kan nullstilles for seg, eller alle samtidig.
+
+## Filer
+| Fil | Hva den er |
+| --- | --- |
+| `index.html` | Siden: utseende, knapper og hjelpetekster |
+| `spill.js` | Selve spillet: nøtter, trekk, feiring, hint og logger |
+| `sjakk.js` | Sjakkreglene |
+| `brikker.js` | Tegningene av brikkene i alle temaer |
+| `scener.js` | Farger, bakgrunner og feiringer |
+| `kamp.js` | Scenene når en brikke truer eller tar en annen |
+| `notter.js` | De 12 000 nøttene |
+| `velg_notter.py` | Hjelpeprogrammet som valgte ut nøttene (trengs ikke for å spille) |
+| `manifest.json`, `sw.js`, `icon-*.png` | Gjør at spillet kan installeres som app og spilles uten internett |
+
+## Kilde
+Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
+
+## Status
+**Versjon 1.0** – laget 25.12.2026.
+
+Nummeret står nederst i «?»-vinduet og økes ved hver endring.
+
+Mulige utvidelser: flere temaer (norrøn mytologi, romferden, vår, påske, sommer, høst, Egypt, pirater, havbunnen, dinosaurer, godteri, troll, 17. mai, Halloween) og berømte nøtter fra 1800-tallet.
+
+Del av Runes programsamling – se startsiden https://enurpriv.github.io
