@@ -1,6 +1,7 @@
 # Sjakknøtter ♞
 
-**Adresse:** https://enurpriv.github.io/sjakknotter/
+**Adresse:** https://enurpriv.github.io/sjakknotter/  
+**Delekopi (uten GitHub):** https://sjakknotter.enurr.workers.dev, oppdateres av seg selv ved hver fletting
 
 ## Hva programmet gjør
 Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn som aldri har spilt og for gode amatører.
