@@ -30,7 +30,9 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
-Første versjon laget 25.12.2026.
+**Versjon 1.0** – laget 25.12.2026.
+
+Nummeret står nederst i «?»-vinduet og økes ved hver endring.
 
 Mulige utvidelser: flere temaer (norrøn mytologi, romferden, vår, påske, sommer, høst, Egypt, pirater, havbunnen, dinosaurer, godteri, troll, 17. mai, Halloween) og berømte nøtter fra 1800-tallet.
 
