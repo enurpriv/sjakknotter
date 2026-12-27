@@ -492,8 +492,7 @@ function aapneTilbake() {
   $("tbAvbryt").textContent = "Avbryt"; $("tbStatus").textContent = ""; $("tbStatus").className = "";
   $("tbSend").disabled = false; $("tbVindu").showModal(); $("tbTekst").focus();
 }
-$("tbKnapp").onclick = aapneTilbake;
-$("tbFraHjelp").onclick = () => { $("hjelpD").close(); aapneTilbake(); };
+$("tbKnapp").onclick = () => { $("hjelpD").close(); aapneTilbake(); };
 $("tbLukk").onclick = $("tbAvbryt").onclick = () => $("tbVindu").close();
 $("tbTekst").oninput = () => { $("tbTeller").textContent = $("tbTekst").value.length + " av 4000 tegn"; };
 $("tbSend").onclick = async () => {
