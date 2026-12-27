@@ -41,3 +41,8 @@ Nummeret står nederst i «?»-vinduet og økes ved hver endring.
 Mulige utvidelser: flere temaer (norrøn mytologi, romferden, vår, påske, sommer, høst, Egypt, pirater, havbunnen, dinosaurer, godteri, troll, 17. mai, Halloween) og berømte nøtter fra 1800-tallet.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io
+
+## Besøkstelling (fra versjon 1.2)
+Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
+Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og en linje i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
+Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.
