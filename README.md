@@ -33,7 +33,9 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
-**Versjon 1.3** – 27.12.2026: knapp for tilbakemelding nederst i «?»-vinduet, med skjema og takk.
+**Versjon 1.4** – 27.12.2026: ny hjelpefane «Personvern», og tydeligere om at e-post er frivillig.
+
+Versjon 1.3 – 27.12.2026: knapp for tilbakemelding nederst i «?»-vinduet, med skjema og takk.
 
 Versjon 1.2 – 27.12.2026: besøkstelling i delekopien.
 
@@ -49,5 +51,5 @@ Del av Runes programsamling – se startsiden https://enurpriv.github.io
 
 ## Besøkstelling (fra versjon 1.2)
 Bare delekopien teller besøk, med Cloudflare Web Analytics (sidevisninger, land og type enhet, ikke hvem).
-Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og en linje i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
+Jobben `.github/workflows/del-cloudflare.yml` setter inn kodelinjen og et avsnitt under «Personvern» i hjelpen der `index.html` har merkene `telling-hjelp` og `telling-kode`.
 Adressen på GitHub teller ingenting. Tom `TELLEKODE` i jobben slår tellingen av.

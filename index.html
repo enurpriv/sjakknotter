@@ -126,8 +126,8 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 .tbtyper label:has(input:checked){background:#f2b632;border-color:#f2b632;color:#2a2118;font-weight:700}
 .tbtyper input{margin:0}
 #tbTekst,#tbEpost{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;border-radius:10px;background:#fff;color:#222;border:1px solid #8d8371}
-#tbTekst{min-height:110px;resize:vertical}
-.inh .liten{font-size:14px;margin-top:6px}
+#tbTekst{min-height:90px;resize:vertical}
+.inh .liten{font-size:14px;margin-top:6px}.inh .tbepost{margin:2px 0 4px}
 .tbfelle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #tbStatus{min-height:1.5em}#tbStatus.feil{color:#a8313a;font-weight:700}
 .tbtakk{text-align:center;padding:14px 0 6px}.tbtakk .stor{font-size:46px;line-height:1.1}
@@ -166,7 +166,7 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <div class="faner" role="tablist"><button role="tab" data-l="lost">Løste nøtter</button><button role="tab" data-l="dager">Dager på rad</button><button role="tab" data-l="tid">Beste tider</button><button role="tab" data-l="bom">Prøv igjen</button><button role="tab" data-l="siste">Siste nøtter</button></div><div class="inh" id="loggI"></div></dialog>
 
 <dialog id="hjelpD" aria-labelledby="hjelpT"><div class="dh"><h2 id="hjelpT">Om Sjakknøtter</h2><button class="x" aria-label="Lukk">✕</button></div>
-<div class="faner" role="tablist"><button role="tab" data-h="spill">Slik spiller du</button><button role="tab" data-h="brikker">Brikkene</button><button role="tab" data-h="ord">Sjakkord</button><button role="tab" data-h="tips">Tips</button><button role="tab" data-h="om">Om nøttene</button></div>
+<div class="faner" role="tablist"><button role="tab" data-h="spill">Slik spiller du</button><button role="tab" data-h="brikker">Brikkene</button><button role="tab" data-h="ord">Sjakkord</button><button role="tab" data-h="tips">Tips</button><button role="tab" data-h="om">Om nøttene</button><button role="tab" data-h="personvern">Personvern</button></div>
 <div class="inh">
 <div data-p="spill">
 <h3>Kom i gang</h3><p>Velg en kategori på forsiden. Har du aldri spilt sjakk, starter du med «Første gang». Der lærer du én brikke om gangen ved å samle stjerner.</p>
@@ -180,7 +180,20 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <div data-p="ord"><p><b>Sjakk:</b> Kongen er truet og må reddes med en gang.</p><p><b>Sjakkmatt:</b> Kongen er truet og kan ikke reddes. Da er partiet vunnet.</p><p><b>Patt:</b> Den som skal flytte, har ingen lovlige trekk, men står ikke i sjakk. Da er det uavgjort.</p><p><b>Matt i 2 trekk:</b> Du gjør et trekk, motstanderen svarer, og så setter du matt.</p><p><b>Gaffel:</b> Én brikke truer to på én gang.</p><p><b>Binding:</b> En brikke kan ikke flytte uten at noe viktigere bak den blir truet.</p><p><b>Spidd:</b> Den viktigste brikken står foran, må flytte seg, og du tar den bak.</p><p><b>Avtrekk:</b> Du flytter en brikke og åpner linjen for en annen som truer.</p><p><b>Offer:</b> Du gir bort en brikke for å få noe bedre igjen.</p><h3>Hva er brikkene verdt?</h3><p>Bonde 1, springer 3, løper 3, tårn 5 og dronning 9. Kongen kan ikke byttes mot noe.</p></div>
 <div data-p="tips"><ul><li><b>Se etter sjakker først.</b> Etterpå ser du etter slag, og så etter trusler. De fleste nøtter løses slik.</li><li><b>Hva gjorde motstanderen nettopp?</b> Det siste trekket er markert, og det er ofte der feilen ligger.</li><li><b>Hvor kan kongen gå?</b> Finn rutene den har igjen, og steng dem.</li><li><b>Se etter brikker uten vakt.</b> De kan ofte tas, eller trues sammen med noe annet.</li><li><b>Ikke vær redd for å ofre.</b> Å gi bort dronningen kan være helt riktig hvis det blir matt.</li><li><b>Regn med det beste svaret.</b> Trekket må virke også når motstanderen forsvarer seg godt.</li><li><b>Ta deg god tid.</b> Det vises ingen klokke. Tiden står bare i loggen.</li></ul></div>
 <div data-p="om"><h3>Hvor kommer nøttene fra?</h3><p>De fem vanskeligste kategoriene er hentet fra den åpne nøttesamlingen til den gratis sjakksiden Lichess (database.lichess.org). Nøttene er funnet i virkelige partier og er gitt fri til alle. Oppgavene i «Første gang» lager spillet selv.</p><h3>Nye nøtter hver måned</h3><p>Det ligger 12 000 nøtter i spillet. Hver måned kommer det fram 1000 nye, 200 i hver kategori. Løser du alle før måneden er over, kan du hente neste bunke med en gang. Spillet virker også uten nett.</p><h3>Hva betyr vanskegraden?</h3><p>Tallet kommer fra Lichess og regnes ut av hvor mange som klarer nøtta. Under 1000 er lett, rundt 1500 er middels, og over 2000 er vanskelig.</p><h3>Hvor gammelt er sjakk?</h3><p>Spillet stammer fra India for rundt 1500 år siden og kom til Norden i middelalderen. De berømte Lewis-brikkene av hvalrosstann, som ble funnet i Skottland, er fra 1100-tallet og kan være laget i Trondheim.</p></div>
-</div><div class="tbrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button></div><!-- telling-hjelp --><p class="sig" id="sig">Et Enur-spill · versjon 1.3</p></dialog>
+<div data-p="personvern" hidden>
+<p><b>Vi henter ikke inn opplysninger som kan knyttes til deg som person.</b> Eneste unntak er det du selv velger å skrive i en tilbakemelding.</p>
+<h3>Det som blir på din enhet</h3>
+<p>Løste nøtter, innstillinger og alle loggene lagres bare i nettleseren din. Ingen andre ser det.</p>
+<!-- telling-hjelp -->
+<h3>Hvis du sender en tilbakemelding</h3>
+<p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
+<p><b>E-post er frivillig.</b> Tilbakemeldinger fungerer like fint uten. Skriv den bare hvis du vil åpne for et svar, men det er ikke sikkert du får det. Adressen knyttes kun til den ene tilbakemeldingen, og blir ikke samlet eller brukt på noen annen måte.</p>
+<h3>Skrifttyper fra Google</h3>
+<p>Bokstavene på siden hentes fra Google. Da får Google IP-adressen din, slik et nettsted alltid gjør når det sender noe til deg.</p>
+<h3>Slik er det i dag</h3>
+<p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+</div>
+</div><div class="tbrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button></div><p class="sig" id="sig">Et Enur-spill · versjon 1.4</p></dialog>
 
 <dialog id="tbVindu" aria-labelledby="tbTittel"><div class="dh"><h2 id="tbTittel">Gi tilbakemelding</h2><button class="x" id="tbLukk" aria-label="Lukk">✕</button></div>
 <div class="inh">
@@ -195,16 +208,17 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <label for="tbTekst"><b>Din melding</b></label>
 <textarea id="tbTekst" maxlength="4000" placeholder="Skriv så konkret du kan. Ved feil: hva gjorde du, og hva skjedde?"></textarea>
 <p class="liten" id="tbTeller">0 av 4000 tegn</p>
-<label for="tbEpost"><b>Din e-post</b> (valgfritt, bare hvis du vil ha svar)</label>
+<label for="tbEpost"><b>E-post</b> (frivillig, kan stå tomt)</label>
+      <p class="liten tbepost"><b>Tilbakemeldingen fungerer like fint uten e-post.</b> Skriv den bare hvis du vil åpne for et svar. Det er ikke sikkert du får svar.</p>
 <input type="email" id="tbEpost" maxlength="120" placeholder="navn@eksempel.no" autocomplete="email">
 <div class="tbfelle" aria-hidden="true"><label>Nettside <input type="text" id="tbFelle" tabindex="-1" autocomplete="off"></label></div>
-<p class="liten">Meldingen sendes sammen med programnavn, versjon og nettlesertype, så feil er lettere å finne. Ikke skriv passord eller andre personlige opplysninger. Uten e-post er meldingen anonym. Ingenting fra spillet sendes. Meldingene lagres hos en amerikansk nettjeneste.</p>
+<p class="liten">Med meldingen følger programnavn, versjon, nettlesertype og land. Ikke skriv passord eller andre personlige opplysninger. Les mer under «Personvern» i hjelpen.</p>
 <p id="tbStatus" role="status"></p>
 </div>
 <div id="tbTakk" class="tbtakk" hidden>
 <p class="stor">🙏</p>
 <h3>Takk! Meldingen er sendt.</h3>
-<p>Den blir lest. Skrev du e-post, kan du få svar.</p>
+<p>Den blir lest. Skrev du e-post, kan det hende du får svar, men det er ikke sikkert.</p>
 </div>
 <div class="tbkn"><button class="kn" id="tbAvbryt">Avbryt</button><button class="kn go" id="tbSend">Send</button></div>
 </div></dialog>
