@@ -12,6 +12,7 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 - **Liv på brettet:** springeren hopper, tårnet ruller, løperen glir, dronningen feier og bonden tripper. Fire slags feiringer.
 - **Brikker som truer og angriper:** korte, komiske scener etter brikketype og tema, uten vold. Kan slås av. Inspirert av sjakkspill fra slutten av 1980-tallet.
 - **Hint og løsning:** hintet gir først et råd, så selve ruten.
+- **💬 Gi tilbakemelding** nederst i «?»-vinduet: feil, forslag, ros eller annet, med valgfri e-post. Sendes til en egen mottaker og blir en sak i et privat repo. Ingenting fra spillet følger med.
 - **Logger, bare på enheten:** løste nøtter, dager på rad, beste tider, nøtter å prøve igjen og siste nøtter. Hver logg kan nullstilles for seg, eller alle samtidig.
 
 ## Filer
@@ -32,7 +33,11 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
-**Versjon 1.1** – 25.12.2026: delekopien oppdateres av seg selv, og hjelpen dekker flere knapper og vanlige feil.
+**Versjon 1.3** – 27.12.2026: knapp for tilbakemelding nederst i «?»-vinduet, med skjema og takk.
+
+Versjon 1.2 – 27.12.2026: besøkstelling i delekopien.
+
+Versjon 1.1 – 25.12.2026: delekopien oppdateres av seg selv, og hjelpen dekker flere knapper og vanlige feil.
 
 Versjon 1.0 – laget 25.12.2026.
 

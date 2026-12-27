@@ -484,6 +484,38 @@ document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => visHjelp(b.
 for (const [k, d, f] of [["temaK", "temaD", visTema], ["loggK", "loggD", visLogg], ["hjelpK", "hjelpD", () => visHjelp()]]) $(k).onclick = () => { f(); $(d).showModal(); };
 document.querySelectorAll("dialog").forEach(d => { d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
 
+// ---------- TILBAKEMELDING ----------
+const TB_ADRESSE = "https://tilbakemelding.enurr.workers.dev/send";
+const VERSJON = $("sig").textContent.match(/\d+\.\d+/)[0];   // samme tall som i signaturen
+function aapneTilbake() {
+  $("tbSkjema").hidden = false; $("tbTakk").hidden = true; $("tbSend").hidden = false;
+  $("tbAvbryt").textContent = "Avbryt"; $("tbStatus").textContent = ""; $("tbStatus").className = "";
+  $("tbSend").disabled = false; $("tbVindu").showModal(); $("tbTekst").focus();
+}
+$("tbKnapp").onclick = () => { $("hjelpD").close(); aapneTilbake(); };
+$("tbLukk").onclick = $("tbAvbryt").onclick = () => $("tbVindu").close();
+$("tbTekst").oninput = () => { $("tbTeller").textContent = $("tbTekst").value.length + " av 4000 tegn"; };
+$("tbSend").onclick = async () => {
+  const st = $("tbStatus"), tekst = $("tbTekst").value.trim(), epost = $("tbEpost").value.trim();
+  st.className = "feil";
+  if (tekst.length < 5) { st.textContent = "Skriv litt mer før du sender."; $("tbTekst").focus(); return; }
+  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = "E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."; return; }
+  st.className = ""; st.textContent = "Sender …"; $("tbSend").disabled = true;
+  const type = (document.querySelector('input[name="tbType"]:checked') || {}).value || "annet";
+  try {
+    const svar = await fetch(TB_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ program: "Sjakknøtter", versjon: VERSJON, type, tekst, epost,
+                             nettleser: navigator.userAgent.slice(0, 200), nettside: $("tbFelle").value }) });
+    const d = await svar.json().catch(() => ({}));
+    if (!svar.ok || !d.ok) throw new Error(d.feil || "Meldingen kom ikke fram.");
+    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTeller").textContent = "0 av 4000 tegn";
+    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = "Lukk";
+  } catch (e) {
+    st.className = "feil";
+    st.textContent = (e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message) + " Teksten din er tatt vare på.";
+  } finally { $("tbSend").disabled = false; }
+};
+
 // ---------- START ----------
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 brukTema(velgTema()); Scene.start(); visHjem();
