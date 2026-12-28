@@ -8,9 +8,12 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#173358">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* Skrifttypene ligger sammen med spillet, så ingenting hentes fra andre. */
+@font-face{font-family:"Fredoka";src:url(fredoka.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(fredoka.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url(nunito.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url(nunito.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--lys:#ecdcbc;--mork:#a9764c;--ramme:#4a2e1d;--bak:#23443b;--kort:#fffaf0;--blekk:#2a2118;--pynt:#e9b53c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -188,12 +191,10 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <h3>Hvis du sender en tilbakemelding</h3>
 <p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
 <p><b>E-post er frivillig.</b> Tilbakemeldinger fungerer like fint uten. Skriv den bare hvis du vil åpne for et svar, men det er ikke sikkert du får det. Adressen knyttes kun til den ene tilbakemeldingen, og blir ikke samlet eller brukt på noen annen måte.</p>
-<h3>Skrifttyper fra Google</h3>
-<p>Bokstavene på siden hentes fra Google. Da får Google IP-adressen din, slik et nettsted alltid gjør når det sender noe til deg.</p>
 <h3>Slik er det i dag</h3>
 <p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
 </div>
-</div><div class="tbrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button></div><p class="sig" id="sig">Et Enur-spill · versjon 1.4</p></dialog>
+</div><div class="tbrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button></div><p class="sig" id="sig">Et Enur-spill · versjon 1.5</p></dialog>
 
 <dialog id="tbVindu" aria-labelledby="tbTittel"><div class="dh"><h2 id="tbTittel">Gi tilbakemelding</h2><button class="x" id="tbLukk" aria-label="Lukk">✕</button></div>
 <div class="inh">
