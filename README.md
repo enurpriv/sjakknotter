@@ -28,12 +28,15 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 | `.github/workflows/del-cloudflare.yml` | Lager delekopien og laster den opp til Cloudflare ved hver fletting |
 | `velg_notter.py` | Hjelpeprogrammet som valgte ut nøttene (trengs ikke for å spille) |
 | `manifest.json`, `sw.js`, `icon-*.png` | Gjør at spillet kan installeres som app og spilles uten internett |
+| `fredoka.woff2`, `nunito.woff2` | Skrifttypene Fredoka og Nunito, se `skrifttyper-lisens.txt` |
 
 ## Kilde
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
-**Versjon 1.4** – 27.12.2026: ny hjelpefane «Personvern», og tydeligere om at e-post er frivillig.
+**Versjon 1.5** – 28.12.2026: skrifttypene ligger nå sammen med spillet, så ingenting hentes fra Google.
+
+Versjon 1.4 – 27.12.2026: ny hjelpefane «Personvern», og tydeligere om at e-post er frivillig.
 
 Versjon 1.3 – 27.12.2026: knapp for tilbakemelding nederst i «?»-vinduet, med skjema og takk.
 
