@@ -137,6 +137,12 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 .tbrad{padding:8px 16px 12px}.tbrad button{width:100%;min-height:48px;border:0;border-radius:14px;background:#1f7a4c;color:#fff}
 .tbkn{display:flex;gap:8px;margin-top:8px}
 .gang{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin:8px 0}.gang svg{width:52px;height:52px;overflow:visible}
+.tomrad{display:flex;flex-wrap:wrap;gap:0 8px;flex:none;margin:0}
+.tomrad #tbKnapp{flex:1;width:auto;margin:0}
+.tomrad #tommel{flex:none;width:62px;min-height:48px;margin:0;padding:0;border:0;border-radius:14px;background:#ece8df;color:#222;font-size:23px;line-height:1;cursor:pointer}
+.tomrad #tommel[aria-pressed=true]{background:#bfe8cd;box-shadow:inset 0 0 0 3px #1f7a4c}
+.tomrad #tommelSvar{flex-basis:100%;margin:6px 0 0;font-size:15px;font-weight:600;text-align:center}
+.tomrad #tommelSvar:empty{display:none}
 </style>
 </head>
 <body>
@@ -191,10 +197,12 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <h3>Hvis du sender en tilbakemelding</h3>
 <p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
 <p><b>E-post er frivillig.</b> Tilbakemeldinger fungerer like fint uten. Skriv den bare hvis du vil åpne for et svar, men det er ikke sikkert du får det. Adressen knyttes kun til den ene tilbakemeldingen, og blir ikke samlet eller brukt på noen annen måte.</p>
+<h3>Hvis du gir tommel opp</h3>
+<p>Da får vi vite at spillet har fått én tommel opp til, og ingenting om hvem som ga den. Antallet lagres hos Cloudflare og kan vises på Enurs verksted. Nettleseren din husker at du har trykket. Trykk en gang til for å ta tommelen tilbake.</p>
 <h3>Slik er det i dag</h3>
 <p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
 </div>
-</div><div class="tbrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button></div><p class="sig" id="sig">Et Enur-spill · versjon 1.5</p></dialog>
+</div><div class="tbrad"><div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="false" aria-label="Tommel opp for Sjakknøtter" title="Liker du spillet? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div></div><p class="sig" id="sig">Et Enur-spill · versjon 1.6</p></dialog>
 
 <dialog id="tbVindu" aria-labelledby="tbTittel"><div class="dh"><h2 id="tbTittel">Gi tilbakemelding</h2><button class="x" id="tbLukk" aria-label="Lukk">✕</button></div>
 <div class="inh">

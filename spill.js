@@ -485,6 +485,34 @@ for (const [k, d, f] of [["temaK", "temaD", visTema], ["loggK", "loggD", visLogg
 document.querySelectorAll("dialog").forEach(d => { d.querySelector(".x").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
 
 // ---------- TILBAKEMELDING ----------
+// ---------- Tommel opp ----------
+// Bare programnavnet sendes. Nettleseren husker at tommelen er gitt, og et nytt trykk tar den tilbake.
+const TOMMEL_ADRESSE = "https://tilbakemelding.enurr.workers.dev/tommel", TOMMEL_NOKKEL = "sjakknotter-tommel";
+let tommelGitt = false, tommelSender = false;
+try { tommelGitt = localStorage.getItem(TOMMEL_NOKKEL) === "1"; } catch (e) {}
+function visTommel(tekst) {
+  const knapp = document.getElementById("tommel"), felt = document.getElementById("tommelSvar");
+  if (knapp) knapp.setAttribute("aria-pressed", tommelGitt);
+  if (felt) felt.textContent = tekst;
+}
+async function giTommel() {
+  if (tommelSender) return;
+  tommelSender = true;
+  try {
+    const svar = await fetch(TOMMEL_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ program: "sjakknotter", angre: tommelGitt }) });
+    const d = await svar.json().catch(() => ({}));
+    if (!svar.ok || !d.ok) throw new Error(d.feil || "Tommelen kom ikke fram.");
+    tommelGitt = !tommelGitt;
+    try { if (tommelGitt) localStorage.setItem(TOMMEL_NOKKEL, "1"); else localStorage.removeItem(TOMMEL_NOKKEL); } catch (e) {}
+    visTommel(tommelGitt ? "Takk for tommelen!" : "Tommelen er tatt tilbake.");
+  } catch (e) {
+    visTommel(e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message);
+  } finally { tommelSender = false; }
+}
+document.addEventListener("click", e => { if (e.target.closest("#tommel")) giTommel(); });
+visTommel("");
+
 const TB_ADRESSE = "https://tilbakemelding.enurr.workers.dev/send";
 const VERSJON = $("sig").textContent.match(/\d+\.\d+/)[0];   // samme tall som i signaturen
 function aapneTilbake() {
