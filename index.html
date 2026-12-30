@@ -107,6 +107,7 @@ dialog::backdrop{background:#0a0f1899}
 .faner button[aria-selected=true]{background:var(--blekk);color:var(--kort)}
 .inh{padding:4px 16px 18px;overflow-y:auto;flex:1}
 .inh h3{font-size:19px;margin:16px 0 4px}.inh p{margin:0 0 8px}.inh ul{margin:0 0 8px;padding-left:20px}.inh li{margin-bottom:6px}
+a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-radius:999px;background:#1f7a4c;color:#fff;font-weight:700;text-decoration:none}
 .sig{margin:0;padding:10px 16px 14px;border-top:1px solid color-mix(in srgb,var(--blekk) 25%,transparent);text-align:right;font:600 15px Fredoka}
 .temaer{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}
 .temaer button{border:3px solid transparent;border-radius:16px;padding:8px;color:#fff;text-align:center;font:600 16px/1.2 Fredoka}
@@ -175,7 +176,7 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <div class="faner" role="tablist"><button role="tab" data-l="lost">Løste nøtter</button><button role="tab" data-l="dager">Dager på rad</button><button role="tab" data-l="tid">Beste tider</button><button role="tab" data-l="bom">Prøv igjen</button><button role="tab" data-l="siste">Siste nøtter</button></div><div class="inh" id="loggI"></div></dialog>
 
 <dialog id="hjelpD" aria-labelledby="hjelpT"><div class="dh"><h2 id="hjelpT">Om Sjakknøtter</h2><button class="x" aria-label="Lukk">✕</button></div>
-<div class="faner" role="tablist"><button role="tab" data-h="spill">Slik spiller du</button><button role="tab" data-h="brikker">Brikkene</button><button role="tab" data-h="ord">Sjakkord</button><button role="tab" data-h="tips">Tips</button><button role="tab" data-h="om">Om nøttene</button><button role="tab" data-h="personvern">Personvern</button></div>
+<div class="faner" role="tablist"><button role="tab" data-h="spill">Slik spiller du</button><button role="tab" data-h="brikker">Brikkene</button><button role="tab" data-h="ord">Sjakkord</button><button role="tab" data-h="tips">Tips</button><button role="tab" data-h="om">Om nøttene</button><button role="tab" data-h="personvern">Personvern</button><button role="tab" data-h="bak">Hvem står bak?</button></div>
 <div class="inh">
 <div data-p="spill">
 <h3>Kom i gang</h3><p>Velg en kategori på forsiden. Har du aldri spilt sjakk, starter du med «Første gang». Der lærer du én brikke om gangen ved å samle stjerner.</p>
@@ -201,10 +202,15 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;vertical-align:b
 <p>Da får vi vite at spillet har fått én tommel opp til, og ingenting om hvem som ga den. Antallet lagres hos Cloudflare og kan vises på Enurs verksted. Nettleseren din husker at du har trykket. Trykk en gang til for å ta tommelen tilbake.</p>
 <h3>Slik er det i dag</h3>
 <p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+</div>
+<div data-p="bak" hidden>
 <h3>Hvem har laget dette?</h3>
 <p>Dette er et hobbyprosjekt. Ideene er mine, og jeg bestemmer hvordan alt skal virke. Claude, en KI-assistent, tegner og skriver koden etter mine beskrivelser. Ingen programmer regnes som ferdige før jeg har prøvd dem og godkjent at de er blitt slik jeg vil ha dem.</p>
+<h3>Liker du dette spillet?</h3>
+<p>Da finner du kanskje flere du liker i Enurs verksted. Alt er gratis, og ingenting må installeres.</p>
+<p><a class="flere" href="https://verksted.enurr.workers.dev/" target="_blank" rel="noopener">Se flere programmer</a></p>
 </div>
-</div><div class="tbrad"><div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="false" aria-label="Tommel opp for Sjakknøtter" title="Liker du spillet? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div></div><p class="sig" id="sig">Et Enur-spill · versjon 1.7</p></dialog>
+</div><div class="tbrad"><div class="tomrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button><button id="tommel" aria-pressed="false" aria-label="Tommel opp for Sjakknøtter" title="Liker du spillet? Gi en tommel opp">👍</button><p id="tommelSvar" role="status"></p></div></div><p class="sig" id="sig">Et Enur-spill · versjon 1.8</p></dialog>
 
 <dialog id="tbVindu" aria-labelledby="tbTittel"><div class="dh"><h2 id="tbTittel">Gi tilbakemelding</h2><button class="x" id="tbLukk" aria-label="Lukk">✕</button></div>
 <div class="inh">
