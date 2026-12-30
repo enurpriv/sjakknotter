@@ -34,6 +34,8 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
+Versjon 1.8 (30.12.2026): ny hjelpefane «Hvem står bak?», med lenke til Enurs verksted.
+
 Versjon 1.7 (30.12.2026): «Hvem har laget dette?» nederst i hjelpefanen «Personvern».
 
 Versjon 1.6 (29.12.2026): 👍 tommel opp ved siden av tilbakemeldingsknappen under «?». Bare programnavnet sendes, og nettleseren husker at den er gitt.
