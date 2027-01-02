@@ -11,6 +11,7 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 - **6 temaer:** standard, gammelt trebrett, vikingtid, riddertid, eventyrriket og vinter/jul. Temaet skifter fra nøtt til nøtt, eller kan låses. «Vanlige brikker» gir standardbrikker i alle temaer.
 - **Liv på brettet:** springeren hopper, tårnet ruller, løperen glir, dronningen feier og bonden tripper. Fire slags feiringer.
 - **Brikker som truer og angriper:** korte, komiske scener etter brikketype og tema, uten vold. Kan slås av. Inspirert av sjakkspill fra slutten av 1980-tallet.
+- **Norsk og svensk:** flaggene bytter språk, også midt i en nøtt, og valget huskes. Adressen med `#sv` eller `#no` bakerst åpner rett på språket.
 - **Hint og løsning:** hintet gir først et råd, så selve ruten.
 - **💬 Gi tilbakemelding** nederst i «?»-vinduet: feil, forslag, ros eller annet, med valgfri e-post. Sendes til en egen mottaker og blir en sak i et privat repo. Ingenting fra spillet følger med.
 - **Logger, bare på enheten:** løste nøtter, dager på rad, beste tider, nøtter å prøve igjen og siste nøtter. Hver logg kan nullstilles for seg, eller alle samtidig.
@@ -20,6 +21,9 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 | --- | --- |
 | `index.html` | Siden: utseende, knapper og hjelpetekster |
 | `spill.js` | Selve spillet: nøtter, trekk, feiring, hint og logger |
+| `sprak.js` | Den svenske teksten og språkvalget. Ny norsk tekst må også inn her |
+| `verktoy/sprak-test.js` | Prøver begge språk i en nettleser |
+| `verktoy/enfil.py` | Samler spillet i én fil til den private prøvesiden |
 | `sjakk.js` | Sjakkreglene |
 | `brikker.js` | Tegningene av brikkene i alle temaer |
 | `scener.js` | Farger, bakgrunner og feiringer |
@@ -34,6 +38,8 @@ Du får en sjakkstilling og skal finne det beste trekket. Passer både for barn 
 Nøttene kommer fra den åpne nøttesamlingen til Lichess, https://database.lichess.org, som er gitt fri (CC0).
 
 ## Status
+Versjon 2.0 (2.1.2027): hele spillet på norsk og svensk.
+
 Versjon 1.9 (1.1.2027): ny hjelpefane «Vis på TV», som forklarer hvordan skjermen vises på TV fra telefon og nettbrett.
 
 Versjon 1.8 (30.12.2026): ny hjelpefane «Hvem står bak?», med lenke til Enurs verksted.
