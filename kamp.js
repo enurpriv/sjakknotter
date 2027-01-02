@@ -43,7 +43,7 @@ const Kamp = (() => {
   const spill = (e, k, o) => { const a = e.animate(k, typeof o === "number" ? { duration: o, easing: "ease-in-out" } : o); return a.finished.catch(() => {}); };
   const ting = navn => `<svg viewBox="16 16 68 68">${TING[navn]}</svg>`;
   const grader = (dx, dy) => Math.atan2(dy, dx) * 180 / Math.PI;
-  function boble(x, y, tekst) { const e = legg(x, y, `<b>${tekst}</b>`, "prop boble" + (x > 5 ? " v" : "") + (y < 1 ? " n" : "")); spill(e.firstChild, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1.1)", offset: .15 }, { opacity: 1, transform: "none", offset: .8 }, { opacity: 0, transform: "translateY(-30%)" }], 1150).then(() => bort(e)); }
+  function boble(x, y, tekst) { const e = legg(x, y, `<b>${t(tekst)}</b>`, "prop boble" + (x > 5 ? " v" : "") + (y < 1 ? " n" : "")); spill(e.firstChild, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1.1)", offset: .15 }, { opacity: 1, transform: "none", offset: .8 }, { opacity: 0, transform: "translateY(-30%)" }], 1150).then(() => bort(e)); }
 
   // ---- ANGREPENE. a = angriperens plass, b = den andres plass (i ruter), kropp = tegningen av angriperen ----
   const HANDLING = {

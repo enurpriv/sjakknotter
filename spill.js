@@ -1,5 +1,10 @@
 // SPILLET: forside, nøtter, trekk, feiring og logger.
+const VERSJON = "2.0";
 const $ = id => document.getElementById(id);
+const ord = t;   // oversetteren fra sprak.js. Her heter den ord, for t er ofte et sjakktrekk
+// Tekst som kommer underveis, skrives med en funksjon, så den kan skrives om igjen når språket byttes midt i en nøtt
+const skrevet = {};
+const skriv = (id, f) => { skrevet[id] = f; $(id).textContent = f(); };
 const KAT = [
   { navn: "Første gang", om: "Lær hvordan brikkene går. Samle stjerner!", b: "P" },
   { navn: "Nybegynner", om: "Sett sjakkmatt i ett trekk.", b: "R" },
@@ -93,10 +98,10 @@ const bilde = (p, t = tema) => Brikker.tegn(S.vanlig ? "standard" : t, p, erJul)
 // ---------- FORSIDEN ----------
 function rydd() { Fest.tom(); Kamp.rydd(); document.querySelectorAll(".ros,.tur").forEach(e => e.remove()); }
 function visHjem() {
-  kjoring++; rydd(); $("topp").classList.remove("i"); $("spill").hidden = true; $("hjem").hidden = false; $("tilbake").hidden = true; $("tittel").textContent = "Sjakknøtter";
+  kjoring++; rydd(); $("topp").classList.remove("i"); $("spill").hidden = true; $("hjem").hidden = false; $("tilbake").hidden = true; skriv("tittel", () => ord("Sjakknøtter"));
   $("kat").innerHTML = KAT.map((k, c) => {
     const n = c ? losteNaa(c).length : Math.min(36, S.laer), av = c ? PER(c) : 36;
-    return `<button data-c="${c}"><span class="b">${bilde(k.b)}</span><span><strong>${k.navn}</strong><small>${k.om}</small><div class="maal"><i style="width:${av ? n / av * 100 : 0}%"></i></div><em>${n} av ${av} løst${c ? " denne måneden" : ""}</em></span></button>`;
+    return `<button data-c="${c}"><span class="b">${bilde(k.b)}</span><span><strong>${ord(k.navn)}</strong><small>${ord(k.om)}</small><div class="maal"><i style="width:${av ? n / av * 100 : 0}%"></i></div><em>${ord(c ? "{0} av {1} løst denne måneden" : "{0} av {1} løst", n, av)}</em></span></button>`;
   }).join("");
 }
 $("kat").onclick = e => { const b = e.target.closest("button"); if (b) { location.hash = "spill"; aapne(+b.dataset.c); } };
@@ -132,12 +137,13 @@ function tegnAlt() {
   merk();
 }
 function merk() {
-  st.b.forEach((p, i) => ruteEl(i).setAttribute("aria-label", Sjakk.rute(i) + (p ? `, ${Sjakk.erHvit(p) ? "hvit" : "svart"} ${NAVN[p.toUpperCase()]}` : stjerner.has(i) ? ", stjerne" : ", tom")));
+  st.b.forEach((p, i) => ruteEl(i).setAttribute("aria-label", Sjakk.rute(i) + (p ? `, ${ord(Sjakk.erHvit(p) ? "hvit" : "svart")} ${ord(NAVN[p.toUpperCase()])}` : stjerner.has(i) ? ord(", stjerne") : ord(", tom"))));
   const k = st.b.indexOf(st.hvit ? "K" : "k");
   Object.entries(brikkeEl).forEach(([i, e]) => e.classList.toggle("sj", na.c > 0 && +i === k && Sjakk.iSjakk(st)));
 }
 const rens = (...k) => { for (const e of $("ruter").children) e.classList.remove(...k); };
-function meld(t, type = "") { $("meld").textContent = t; $("meld").className = "meld " + type; }
+// tekst: norsk tekst som oversettes, eller en funksjon når den har tall eller navn i seg
+function meld(tekst, type = "") { skriv("meld", typeof tekst === "function" ? tekst : () => ord(tekst)); $("meld").className = "meld " + type; }
 const midt = i => { const r = ruteEl(i).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
 // ---------- ANIMERTE TREKK: hver brikketype beveger seg på sin måte ----------
@@ -207,18 +213,20 @@ async function start(c, g, omigjen = false) {
   if (!omigjen) { brukTema(velgTema()); feil = 0; hinter = 0; vist = false; talt = false; }
   na = c ? hentNott(c, g) : leksjon(g);
   valgt = -1; steg = 0; ferdig = false; laast = true; antTrekk = 0;
-  $("hjem").hidden = true; $("spill").hidden = false; $("tilbake").hidden = false; $("tittel").textContent = KAT[c].navn;
+  $("hjem").hidden = true; $("spill").hidden = false; $("tilbake").hidden = false; skriv("tittel", () => ord(KAT[c].navn));
   $("neste").hidden = true; $("hint").hidden = $("los").hidden = $("om").hidden = false;
-  $("fram").textContent = "Hopp over ›"; $("neste").textContent = "Neste nøtt";
+  skriv("fram", () => ord("Hopp over ›")); skriv("neste", () => ord("Neste nøtt"));
   st = Sjakk.les(na.fen); 
   if (!c) return startLeksjon();
   stjerner = new Set(); snudd = st.hvit;       // motstanderen flytter først, og du har den andre fargen
   lagRuter(); tegnAlt();
-  const deg = st.hvit ? "Svart" : "Hvit", n = Math.ceil((na.trekk.length - 1) / 2), M = /M/.test(na.koder);
+  const svart = st.hvit, vansk = na.vansk, n = Math.ceil((na.trekk.length - 1) / 2), M = /M/.test(na.koder);
   $("side").className = st.hvit ? "s" : "";
-  $("maal").textContent = M ? `${deg} setter matt i ${n} trekk` : /u/.test(na.koder) ? `${deg} redder uavgjort` : /p/.test(na.koder) ? `${deg} finner beste trekk` : `${deg} vinner en fordel`;
-  $("under").textContent = `Du har ${deg.toLowerCase()}. ${M ? "" : n === 1 ? "Ett trekk. " : `${n} trekk. `}Vanskegrad ${na.vansk}.`;
-  $("hvor").textContent = na.ekstern ? "Fra listen" : `Nøtt ${g % PER(c) + 1} av ${PER(c)}`;
+  const maal = M ? svart ? "Svart setter matt i {0} trekk" : "Hvit setter matt i {0} trekk" : /u/.test(na.koder) ? svart ? "Svart redder uavgjort" : "Hvit redder uavgjort"
+    : /p/.test(na.koder) ? svart ? "Svart finner beste trekk" : "Hvit finner beste trekk" : svart ? "Svart vinner en fordel" : "Hvit vinner en fordel";
+  skriv("maal", () => ord(maal, n));
+  skriv("under", () => ord(svart ? "Du har svart." : "Du har hvit.") + (M ? "" : " " + (n === 1 ? ord("Ett trekk.") : ord("{0} trekk.", n))) + " " + ord("Vanskegrad {0}.", vansk));
+  const nr = g % PER(c) + 1; if (na.ekstern) skriv("hvor", () => ord("Fra listen")); else skriv("hvor", () => ord("Nøtt {0} av {1}", nr, PER(c)));
   meld("Se hva motstanderen gjør …");
   await vent(650); if (kj !== kjoring) return;
   if (!await utfor(Sjakk.lesTrekk(na.trekk[0]))) return;
@@ -271,12 +279,13 @@ function seier() {
     S.siste.unshift({ c, g, t: sek, h: hinter, m: feil, d: Date.now() }); S.siste.length = Math.min(S.siste.length, 60);
     tellDag(); lagre();
   }
-  $("neste").hidden = false; $("hint").hidden = $("los").hidden = true; $("fram").textContent = "Neste ›";
+  $("neste").hidden = false; $("hint").hidden = $("los").hidden = true; skriv("fram", () => ord("Neste ›"));
   if (vist) return meld("Slik løses den. Du finner den igjen under «Prøv igjen» i loggen.");
   const matt = c && Sjakk.matt(st), ros = Tema[tema].ros;
-  meld(c ? (matt ? "Sjakkmatt! " : "Løst! ") + (!hinter && !feil ? "På første forsøk." : "") : `Alle stjernene! ${antTrekk <= na.minst ? "Færrest mulig trekk." : `Det kan gjøres på ${na.minst} trekk.`}`, "bra");
+  const rett = !hinter && !feil, faerrest = antTrekk <= na.minst, minst = na.minst;
+  meld(() => c ? ord(matt ? "Sjakkmatt!" : "Løst!") + (rett ? " " + ord("På første forsøk.") : "") : ord("Alle stjernene!") + " " + (faerrest ? ord("Færrest mulig trekk.") : ord("Det kan gjøres på {0} trekk.", minst)), "bra");
   if (matt) velt(st.b.indexOf(st.hvit ? "K" : "k"));
-  lyd.seier(c); feir(c, ros[Math.random() * ros.length | 0]);
+  lyd.seier(c); feir(c, ord(ros[Math.random() * ros.length | 0]));
 }
 function velt(i) { const e = brikkeEl[i]; if (!e) return; e.classList.remove("sj"); const s = e.firstChild; s.style.transformOrigin = "75% 92%"; s.style.transform = "rotate(82deg)"; if (!ro()) s.animate([{ transform: "none" }, { transform: "rotate(-9deg)" }, { transform: "rotate(92deg)", offset: .75 }, { transform: "rotate(82deg)" }], { duration: 800, easing: "ease-in" }); }
 // Fire slags feiring. Vanskelige nøtter får flere på én gang.
@@ -310,8 +319,8 @@ $("hint").onclick = () => {
   const t = na.c ? Sjakk.lesTrekk(na.trekk[steg]) : besteVei()?.[0];
   if (!t) return meld("Herfra går det ikke. Trykk «Start på nytt».", "feil");
   ruteEl(t.fra).classList.add("hint"); const P = st.b[t.fra].toUpperCase();
-  if (hintTrinn++) { ruteEl(t.til).classList.add("hint"); meld(`${BESTEMT[P]} skal til ${Sjakk.rute(t.til)}.`); }
-  else { const k = [...(na.koder || "")].find(k => RAAD[k]); meld(na.c ? `${k ? RAAD[k] : /M/.test(na.koder) ? RAAD.m : "Se etter sjakker og slag."} Bruk ${BESTEMT[P].toLowerCase()}.` : "Se på rutene som lyser."); if (!na.c) ruteEl(t.til).classList.add("hint"); }
+  if (hintTrinn++) { ruteEl(t.til).classList.add("hint"); meld(() => ord("{0} skal til {1}.", ord(BESTEMT[P]), Sjakk.rute(t.til))); }
+  else { const k = [...(na.koder || "")].find(k => RAAD[k]); const raad = k ? RAAD[k] : /M/.test(na.koder) ? RAAD.m : "Se etter sjakker og slag."; meld(na.c ? () => ord(raad) + " " + ord("Bruk {0}.", ord(BESTEMT[P]).toLowerCase()) : "Se på rutene som lyser."); if (!na.c) ruteEl(t.til).classList.add("hint"); }
 };
 $("los").onclick = async () => {
   if (laast) return; vist = true; laast = true; const kj = kjoring; if (na.c) leggBom(); meld("Følg med …");
@@ -319,7 +328,7 @@ $("los").onclick = async () => {
   while (steg < na.trekk.length) { if (!await utfor(Sjakk.lesTrekk(na.trekk[steg++]))) return; await vent(S.kamp ? 900 : 600); if (kj !== kjoring) return; }
   seier();
 };
-$("om").onclick = () => { hintTrinn = 0; const e = na.ekstern; start(na.c, na.g, true); if (na) na.ekstern = e; if (e) $("hvor").textContent = "Fra listen"; };
+$("om").onclick = () => { hintTrinn = 0; const e = na.ekstern; start(na.c, na.g, true); if (na) na.ekstern = e; if (e) skriv("hvor", () => ord("Fra listen")); };
 
 // ---------- FØRSTE GANG: samle stjerner ----------
 function tilfeldig(fro) { let a = fro * 7919 + 13; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -357,9 +366,10 @@ function startLeksjon() {
   st = { b: na.b.slice(), hvit: true, rok: "-", ep: -1 }; stjerner = new Set(na.maal); helt = na.helt; snudd = false;
   lagRuter(); tegnAlt(); t0 = Date.now(); laast = false; $("side").className = "";
   const slag = na.b.includes("p");
-  $("maal").textContent = slag ? "Samle stjernene og ta brikkene" : stjerner.size > 1 ? `Samle ${stjerner.size} stjerner` : "Ta stjernen";
-  $("under").textContent = GANG[na.P]; $("hvor").textContent = `Oppgave ${na.g + 1}`; $("neste").textContent = "Neste oppgave";
-  meld(`Flytt ${BESTEMT[na.P].toLowerCase()}!`);
+  const ant = stjerner.size, { P, g } = na;
+  skriv("maal", () => slag ? ord("Samle stjernene og ta brikkene") : ant > 1 ? ord("Samle {0} stjerner", ant) : ord("Ta stjernen"));
+  skriv("under", () => ord(GANG[P])); skriv("hvor", () => ord("Oppgave {0}", g + 1)); skriv("neste", () => ord("Neste oppgave"));
+  meld(() => ord("Flytt {0}!", ord(BESTEMT[P]).toLowerCase()));
 }
 async function leksjonFlytt(t, dratt) {
   const kj = kjoring; if (t.blir) t = { ...t, blir: "q" };
@@ -372,7 +382,7 @@ async function leksjonTrekk(t, dratt) {
   laast = true; valgt = -1; if (!await leksjonFlytt(t, dratt)) return;
   if (!stjerner.size) return seier();
   laast = false; if (!besteVei()) { feil++; lyd.feil(); return meld("Nå kommer du ikke fram til resten. Trykk «Start på nytt».", "feil"); }
-  meld(`${stjerner.size} igjen!`);
+  const igjen = stjerner.size; meld(() => ord("{0} igjen!", igjen));
 }
 
 // ---------- TRYKK OG DRA ----------
@@ -388,7 +398,7 @@ function tilRute(i, dratt) {
   if (!v.length) { if (dratt) brikkeEl[valgt].style.transform = css(valgt); if (i !== valgt) meld("Dit kan ikke den brikken gå. Se etter prikkene."); return; }
   if (v.length > 1 && na.c) { // bonden er framme: velg ny brikke
     const d = document.createElement("div"); d.className = "velg"; const hv = st.hvit, fra = valgt;
-    d.innerHTML = v.map((t, k) => `<button data-k="${k}" aria-label="${NAVN[t.blir.toUpperCase()]}">${bilde(hv ? t.blir.toUpperCase() : t.blir)}</button>`).join("");
+    d.innerHTML = v.map((t, k) => `<button data-k="${k}" aria-label="${ord(NAVN[t.blir.toUpperCase()])}">${bilde(hv ? t.blir.toUpperCase() : t.blir)}</button>`).join("");
     d.onclick = e => { e.stopPropagation(); const b = e.target.closest("button"); d.remove(); if (b) provTrekk(v[b.dataset.k], dratt); else if (dratt) brikkeEl[fra].style.transform = css(fra); };
     $("brett").append(d); return;
   }
@@ -427,22 +437,22 @@ function nesteUloest(c, etter) {
   const n = PER(c), l = losteNaa(c); hintTrinn = 0;
   for (let k = 1; k <= n; k++) { const i = (etter + k + n) % n; if (!l.includes(i)) return start(c, (bunke(c) % 12) * n + i); }
   // Alt er løst: hent neste bunke
-  S.ekstra[c] = (S.ekstra[c] || 0) + 1; lagre(); start(c, (bunke(c) % 12) * n); $("under").textContent += " Du løste hele bunken, så her er en ny!";
+  S.ekstra[c] = (S.ekstra[c] || 0) + 1; lagre(); start(c, (bunke(c) % 12) * n); const under = skrevet.under; skriv("under", () => under() + " " + ord("Du løste hele bunken, så her er en ny!"));
 }
 const etterNaa = () => na.c ? (na.ekstern ? -1 : na.g % PER(na.c)) : na.g;
 $("neste").onclick = $("fram").onclick = () => na.c ? nesteUloest(na.c, etterNaa()) : (hintTrinn = 0, start(0, na.g + 1));
 $("forr").onclick = () => { hintTrinn = 0; if (!na.c) return start(0, Math.max(0, na.g - 1)); const n = PER(na.c); start(na.c, (bunke(na.c) % 12) * n + (na.ekstern ? 0 : (na.g % n + n - 1) % n)); };
 $("tilbake").onclick = () => { if (location.hash) history.back(); else visHjem(); };
-addEventListener("hashchange", () => { if (!location.hash) visHjem(); else if (!$("hjem").hidden) na ? start(na.c, na.g) : history.back(); });
+addEventListener("hashchange", () => { if (sprakFraAdressen()) { visAlt(); if ($("spill").hidden) return; return history.back(); } if (!location.hash) visHjem(); else if (!$("hjem").hidden) na ? start(na.c, na.g) : history.back(); });
 
 // ---------- TEMA OG INNSTILLINGER ----------
 function visTema() {
-  const kn = (id, navn, ty, inn, bak) => `<button data-t="${id}" aria-pressed="${S.tema === id}" style="background:${bak}">${inn}${navn}</button>`;
-  $("temaI").innerHTML = `<p>${S.tema === "skift" ? "Temaet skifter for hver nøtt." : "Temaet er låst."} Trykk for å velge.</p><div class="temaer">` +
+  const kn = (id, navn, ty, inn, bak) => `<button data-t="${id}" aria-pressed="${S.tema === id}" style="background:${bak}">${inn}${ord(navn)}</button>`;
+  $("temaI").innerHTML = `<p>${ord(S.tema === "skift" ? "Temaet skifter for hver nøtt." : "Temaet er låst.")} ${ord("Trykk for å velge.")}</p><div class="temaer">` +
     kn("skift", "Skift hver gang", "", `<span class="to mix" style="aspect-ratio:2"><svg viewBox="0 0 24 24" style="width:44px;height:44px" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/></svg></span>`, "#3a3550") +
     Object.entries(Tema).map(([id, T]) => kn(id, T.navn, T.ty, `<span class="to"><span style="background:${T.lys}">${Brikker.tegn(id, "K", erJul)}</span><span style="background:${T.mork}">${Brikker.tegn(id, "n", erJul)}</span></span>`, T.ramme)).join("") + `</div>` +
-    [["vanlig", "Vanlige brikker i alle temaer"], ["anim", "Animasjon og feiring"], ["kamp", "Brikkene truer og angriper"], ["lyd", "Lyd"]].map(([k, t]) => `<label class="valg">${t}<input type="checkbox" data-k="${k}" ${S[k] ? "checked" : ""}></label>`).join("") +
-    (erVinter ? "" : "<p>Vintertemaet er bare med i skiftet fra november til februar, men du kan låse det når som helst.</p>");
+    [["vanlig", "Vanlige brikker i alle temaer"], ["anim", "Animasjon og feiring"], ["kamp", "Brikkene truer og angriper"], ["lyd", "Lyd"]].map(([k, navn]) => `<label class="valg">${ord(navn)}<input type="checkbox" data-k="${k}" ${S[k] ? "checked" : ""}></label>`).join("") +
+    (erVinter ? "" : `<p>${ord("Vintertemaet er bare med i skiftet fra november til februar, men du kan låse det når som helst.")}</p>`);
 }
 function friskOpp() { if ($("spill").hidden) visHjem(); else for (const [i, e] of Object.entries(brikkeEl)) e.innerHTML = bilde(st.b[i]); }
 $("temaI").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; S.tema = b.dataset.t; lagre(); brukTema(velgTema()); friskOpp(); visTema(); };
@@ -450,7 +460,7 @@ $("temaI").onchange = e => { S[e.target.dataset.k] = e.target.checked; lagre(); 
 
 // ---------- LOGGEN ----------
 let fane = "lost";
-const kl = s => s < 60 ? `${s} s` : s < 3600 ? `${s / 60 | 0} min ${s % 60} s` : `${s / 3600 | 0} t ${s % 3600 / 60 | 0} min`;
+const kl = s => s < 60 ? `${s} s` : s < 3600 ? `${s / 60 | 0} min ${s % 60} s` : `${s / 3600 | 0} ${ord("t")} ${s % 3600 / 60 | 0} min`;
 const NULL = {
   lost: ["Nullstill løste nøtter", () => { S.lost = {}; S.tell = {}; S.ekstra = {}; S.laer = 0; }], dager: ["Nullstill dager på rad", () => { S.dager = tomt().dager; }],
   tid: ["Nullstill beste tider", () => { S.tid = {}; }], bom: ["Tøm listen", () => { S.bom = []; }], siste: ["Tøm siste nøtter", () => { S.siste = []; }]
@@ -459,25 +469,27 @@ function visLogg() {
   document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-selected", b.dataset.l === fane));
   const D = S.dager, g = new Date(); g.setDate(g.getDate() - 1); const rad = [dagensDato(), dagensDato(g)].includes(D.sist) ? D.rad : 0;
   $("loggI").innerHTML = {
-    lost: () => { const s = Object.values(S.tell).reduce((a, t) => a + t.l, 0); return `<div class="tall"><div><b>${s}</b>løst i alt</div><div><b>${Object.values(S.tell).reduce((a, t) => a + t.f, 0)}</b>på første forsøk</div></div><table><tr><th>Kategori</th><th>Løst</th><th>Uten hint</th><th>Første forsøk</th></tr>${KAT.map((k, c) => { const t = S.tell[c] || { l: 0, u: 0, f: 0 }; return `<tr><td>${k.navn}</td><td>${t.l}</td><td>${t.u}</td><td>${t.f}</td></tr>`; }).join("")}</table>`; },
-    dager: () => `<div class="tall"><div><b>${rad}</b>dager på rad nå</div><div><b>${D.best}</b>lengste rekke</div><div><b>${D.alle}</b>dager spilt i alt</div></div><p>Løs minst én nøtt hver dag for å holde rekken i live.</p>`,
-    tid: () => `<p>Raskeste løsning på første forsøk uten hint.</p><table><tr><th>Kategori</th><th>Beste tid</th></tr>${KAT.slice(1).map((k, i) => `<tr><td>${k.navn}</td><td>${S.tid[i + 1] ? kl(S.tid[i + 1]) : "–"}</td></tr>`).join("")}</table>`,
-    bom: () => S.bom.length ? `<p>Nøtter du bommet på. Klarer du en på første forsøk, forsvinner den fra listen.</p>` + S.bom.map(k => { const [c, g] = k.split(":"); return N[c - 1]?.[g] ? `<button class="rad" data-bom="${k}"><span>${KAT[c].navn}</span><span>vanskegrad ${N[c - 1][g].split("|")[2]} ›</span></button>` : ""; }).join("") : `<p>Listen er tom. Nøtter du bommer på, havner her så du kan prøve dem igjen.</p>`,
-    siste: () => S.siste.length ? S.siste.map(q => `<div class="rad"><span>${KAT[q.c].navn}</span><span>${new Date(q.d).toLocaleDateString("nb-NO", { day: "numeric", month: "short" })} · ${kl(q.t)}${q.h ? " · hint" : ""}${q.m ? ` · ${q.m} bom` : ""}</span></div>`).join("") : `<p>Ingen nøtter løst ennå.</p>`
-  }[fane]() + `<button class="null" data-null="${fane}">${NULL[fane][0]}</button> <button class="null" data-null="alt">Nullstill alle logger</button>`;
+    lost: () => { const s = Object.values(S.tell).reduce((a, t) => a + t.l, 0); return `<div class="tall"><div><b>${s}</b>${ord("løst i alt")}</div><div><b>${Object.values(S.tell).reduce((a, t) => a + t.f, 0)}</b>${ord("på første forsøk")}</div></div><table><tr><th>${ord("Kategori")}</th><th>${ord("Løst")}</th><th>${ord("Uten hint")}</th><th>${ord("Første forsøk")}</th></tr>${KAT.map((k, c) => { const t = S.tell[c] || { l: 0, u: 0, f: 0 }; return `<tr><td>${ord(k.navn)}</td><td>${t.l}</td><td>${t.u}</td><td>${t.f}</td></tr>`; }).join("")}</table>`; },
+    dager: () => `<div class="tall"><div><b>${rad}</b>${ord("dager på rad nå")}</div><div><b>${D.best}</b>${ord("lengste rekke")}</div><div><b>${D.alle}</b>${ord("dager spilt i alt")}</div></div><p>${ord("Løs minst én nøtt hver dag for å holde rekken i live.")}</p>`,
+    tid: () => `<p>${ord("Raskeste løsning på første forsøk uten hint.")}</p><table><tr><th>${ord("Kategori")}</th><th>${ord("Beste tid")}</th></tr>${KAT.slice(1).map((k, i) => `<tr><td>${ord(k.navn)}</td><td>${S.tid[i + 1] ? kl(S.tid[i + 1]) : "–"}</td></tr>`).join("")}</table>`,
+    bom: () => S.bom.length ? `<p>${ord("Nøtter du bommet på. Klarer du en på første forsøk, forsvinner den fra listen.")}</p>` + S.bom.map(k => { const [c, g] = k.split(":"); return N[c - 1]?.[g] ? `<button class="rad" data-bom="${k}"><span>${ord(KAT[c].navn)}</span><span>${ord("vanskegrad {0} ›", N[c - 1][g].split("|")[2])}</span></button>` : ""; }).join("") : `<p>${ord("Listen er tom. Nøtter du bommer på, havner her så du kan prøve dem igjen.")}</p>`,
+    siste: () => S.siste.length ? S.siste.map(q => `<div class="rad"><span>${ord(KAT[q.c].navn)}</span><span>${new Date(q.d).toLocaleDateString(SPRAK === "sv" ? "sv-SE" : "nb-NO", { day: "numeric", month: "short" })} · ${kl(q.t)}${q.h ? " · " + ord("hint") : ""}${q.m ? " · " + ord("{0} bom", q.m) : ""}</span></div>`).join("") : `<p>${ord("Ingen nøtter løst ennå.")}</p>`
+  }[fane]() + `<button class="null" data-null="${fane}">${ord(NULL[fane][0])}</button> <button class="null" data-null="alt">${ord("Nullstill alle logger")}</button>`;
 }
 $("loggI").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.bom) { const [c, g] = b.dataset.bom.split(":").map(Number); $("loggD").close(); if (!location.hash) location.hash = "spill"; hintTrinn = 0; start(c, g); na.ekstern = true; $("hvor").textContent = "Fra listen"; return; }
-  if (!b.classList.contains("sik")) { b.classList.add("sik"); b.textContent = "Sikker? Trykk igjen"; return; }
+  if (b.dataset.bom) { const [c, g] = b.dataset.bom.split(":").map(Number); $("loggD").close(); if (!location.hash) location.hash = "spill"; hintTrinn = 0; start(c, g); na.ekstern = true; skriv("hvor", () => ord("Fra listen")); return; }
+  if (!b.classList.contains("sik")) { b.classList.add("sik"); b.textContent = ord("Sikker? Trykk igjen"); return; }
   if (b.dataset.null === "alt") Object.values(NULL).forEach(n => n[1]()); else NULL[b.dataset.null][1]();
   lagre(); visLogg(); if ($("spill").hidden) visHjem();
 };
 document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { fane = b.dataset.l; visLogg(); });
 
 // ---------- HJELP ----------
+let hjelpNaa = "spill";
 function visHjelp(f = "spill") {
-  $("gang").innerHTML = "KQRBNP".split("").map(P => `<div class="gang">${bilde(P)}<div><b>${NAVN[P][0].toUpperCase() + NAVN[P].slice(1)}.</b> ${GANG[P]}</div></div>`).join("");
+  hjelpNaa = f;
+  $("gang").innerHTML = "KQRBNP".split("").map(P => `<div class="gang">${bilde(P)}<div><b>${ord(NAVN[P])[0].toUpperCase() + ord(NAVN[P]).slice(1)}.</b> ${ord(GANG[P])}</div></div>`).join("");
   document.querySelectorAll("[data-h]").forEach(b => b.setAttribute("aria-selected", b.dataset.h === f)); document.querySelectorAll("[data-p]").forEach(p => p.hidden = p.dataset.p !== f);
 }
 document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => visHjelp(b.dataset.h));
@@ -502,49 +514,66 @@ async function giTommel() {
     const svar = await fetch(TOMMEL_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ program: "sjakknotter", angre: tommelGitt }) });
     const d = await svar.json().catch(() => ({}));
-    if (!svar.ok || !d.ok) throw new Error(d.feil || "Tommelen kom ikke fram.");
+    if (!svar.ok || !d.ok) throw new Error(SPRAK === "no" && d.feil || ord("Tommelen kom ikke fram."));
     tommelGitt = !tommelGitt;
     try { if (tommelGitt) localStorage.setItem(TOMMEL_NOKKEL, "1"); else localStorage.removeItem(TOMMEL_NOKKEL); } catch (e) {}
-    visTommel(tommelGitt ? "Takk for tommelen!" : "Tommelen er tatt tilbake.");
+    visTommel(ord(tommelGitt ? "Takk for tommelen!" : "Tommelen er tatt tilbake."));
   } catch (e) {
-    visTommel(e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message);
+    visTommel(e instanceof TypeError ? ord("Fikk ikke kontakt. Sjekk nettet og prøv igjen.") : e.message);
   } finally { tommelSender = false; }
 }
 document.addEventListener("click", e => { if (e.target.closest("#tommel")) giTommel(); });
 visTommel("");
 
 const TB_ADRESSE = "https://tilbakemelding.enurr.workers.dev/send";
-const VERSJON = $("sig").textContent.match(/\d+\.\d+/)[0];   // samme tall som i signaturen
 function aapneTilbake() {
   $("tbSkjema").hidden = false; $("tbTakk").hidden = true; $("tbSend").hidden = false;
-  $("tbAvbryt").textContent = "Avbryt"; $("tbStatus").textContent = ""; $("tbStatus").className = "";
+  $("tbAvbryt").textContent = ord("Avbryt"); $("tbStatus").textContent = ""; $("tbStatus").className = "";
   $("tbSend").disabled = false; $("tbVindu").showModal(); $("tbTekst").focus();
 }
 $("tbKnapp").onclick = () => { $("hjelpD").close(); aapneTilbake(); };
 $("tbLukk").onclick = $("tbAvbryt").onclick = () => $("tbVindu").close();
-$("tbTekst").oninput = () => { $("tbTeller").textContent = $("tbTekst").value.length + " av 4000 tegn"; };
+$("tbTekst").oninput = () => { $("tbTeller").textContent = ord("{0} av 4000 tegn", $("tbTekst").value.length); };
 $("tbSend").onclick = async () => {
   const st = $("tbStatus"), tekst = $("tbTekst").value.trim(), epost = $("tbEpost").value.trim();
   st.className = "feil";
-  if (tekst.length < 5) { st.textContent = "Skriv litt mer før du sender."; $("tbTekst").focus(); return; }
-  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = "E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."; return; }
-  st.className = ""; st.textContent = "Sender …"; $("tbSend").disabled = true;
+  if (tekst.length < 5) { st.textContent = ord("Skriv litt mer før du sender."); $("tbTekst").focus(); return; }
+  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = ord("E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."); return; }
+  st.className = ""; st.textContent = ord("Sender …"); $("tbSend").disabled = true;
   const type = (document.querySelector('input[name="tbType"]:checked') || {}).value || "annet";
   try {
     const svar = await fetch(TB_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ program: "Sjakknøtter", versjon: VERSJON, type, tekst, epost,
+      body: JSON.stringify({ program: "Sjakknøtter", versjon: VERSJON, type, tekst: tekst + (SPRAK === "sv" ? "\n\n(Skrevet i den svenske utgaven)" : ""), epost,
                              nettleser: navigator.userAgent.slice(0, 200), nettside: $("tbFelle").value }) });
     const d = await svar.json().catch(() => ({}));
-    if (!svar.ok || !d.ok) throw new Error(d.feil || "Meldingen kom ikke fram.");
-    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTeller").textContent = "0 av 4000 tegn";
-    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = "Lukk";
+    if (!svar.ok || !d.ok) throw new Error(SPRAK === "no" && d.feil || ord("Meldingen kom ikke fram."));
+    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTekst").oninput();
+    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = ord("Lukk");
   } catch (e) {
     st.className = "feil";
-    st.textContent = (e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message) + " Teksten din er tatt vare på.";
+    st.textContent = (e instanceof TypeError ? ord("Fikk ikke kontakt. Sjekk nettet og prøv igjen.") : e.message) + ord(" Teksten din er tatt vare på.");
   } finally { $("tbSend").disabled = false; }
 };
 
+// ---------- SPRÅK: flaggene ----------
+function visAlt() {
+  fastTekst(); $("sig").textContent = ord("Et Enur-spill · versjon {0}", VERSJON);
+  document.querySelector(".flere").href = "https://verksted.enurr.workers.dev/" + (SPRAK === "sv" ? "#sv" : "");
+  document.querySelectorAll(".spr").forEach(d => d.innerHTML = [["no", "Norsk"], ["sv", "Svenska"]].map(([l, navn]) => `<button data-sprak="${l}" lang="${l}" aria-pressed="${SPRAK === l}" aria-label="${navn}" title="${navn}"><svg viewBox="0 0 22 16" aria-hidden="true">${FLAGG[l]}</svg><span>${navn}</span></button>`).join(""));
+  $("tbTekst").oninput(); visTommel("");
+  for (const id in skrevet) $(id).textContent = skrevet[id]();
+  if (!$("hjem").hidden) { if (na || $("kat").innerHTML) visHjem(); } else merk();
+  if ($("temaD").open) visTema();
+  if ($("loggD").open) visLogg();
+  if ($("hjelpD").open) visHjelp(hjelpNaa);
+}
+document.addEventListener("click", e => {
+  const k = e.target.closest("[data-sprak]"); if (!k) return; const gruppe = k.closest(".spr");
+  settSprak(k.dataset.sprak); visAlt(); gruppe.querySelector(`[data-sprak="${SPRAK}"]`).focus();
+});
+
 // ---------- START ----------
+visAlt();
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 brukTema(velgTema()); Scene.start(); visHjem();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
